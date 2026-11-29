@@ -10,7 +10,9 @@ Trang giới thiệu và nhận đặt bánh chưng Mạnh Ninh, làng nghề b�
 ## Cấu trúc
 
 ```
-index.html      Trang web (HTML, CSS, JS trong một file)
+index.html      Nội dung trang
+style.css       Giao diện
+app.js          Thông tin cơ sở, sản phẩm, đặt hàng, hiệu ứng
 logo.svg        Logo thương hiệu
 .nojekyll       Để GitHub Pages phục vụ file nguyên trạng
 images/         Ảnh bánh và ảnh chủ cơ sở
@@ -34,7 +36,11 @@ Tên file phân biệt chữ hoa, chữ thường trên GitHub Pages.
 
 ## Sửa thông tin
 
-Mở `index.html`, tìm khối `const SHOP = {` gần cuối file để sửa số điện thoại, địa chỉ, giá và danh sách sản phẩm.
+Mở `app.js`, sửa khối `const SHOP = {` ở đầu file:
+
+- `deadline`: ngày chốt đơn Tết (hiện trên dải đầu trang)
+- `products`: giá, trọng lượng, kích thước, số người ăn; `priceText` của hai combo
+- `reviews`: dán phản hồi thật của khách theo mẫu có sẵn trong file
 
 ## Xuất bản bằng GitHub Pages
 
