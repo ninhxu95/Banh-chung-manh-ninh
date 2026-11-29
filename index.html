@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#b3261e">
+<title>Bánh chưng Mạnh Ninh | Làng nghề Bờ Đậu, Thái Nguyên</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="description" content="Bánh chưng Mạnh Ninh, gói vo không khuôn, luộc củi 10 đến 12 giờ theo nghề truyền thống làng Bờ Đậu, Thái Nguyên. Nhận đặt bánh Tết, bánh biếu, giao tận nơi.">
+<meta property="og:title" content="Bánh chưng Mạnh Ninh · Làng nghề Bờ Đậu">
+<meta property="og:description" content="Nếp nương dẻo thơm, lá dong rừng xanh ngọc, nhân đỗ thịt béo bùi. Đặt bánh Tết ngay hôm nay.">
+<style>
+  /* ================== MÀU & CHỮ ================== */
+  :root{
+    --paper:#f6ecd6;
+    --paper-2:#efe0c0;
+    --ink:#2b1a10;
+    --ink-soft:#5c4330;
+    --red:#b3261e;
+    --red-deep:#8a1a14;
+    --gold:#d9a21b;
+    --gold-soft:#f1cf6b;
+    --leaf:#2f6b2a;
+    --leaf-deep:#1e4a1b;
+    --leaf-soft:#7fa860;
+    --string:#c9b07a;
+    --serif:"Times New Roman",Times,serif;
+    --display:"Times New Roman",Times,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,.55), transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(217,162,27,.10), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(120,80,30,.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(120,80,30,.03) 0 1px, transparent 1px 4px),
+      var(--paper);
+    line-height:1.65;
+    font-size:18px;
+    padding-bottom:60px;
+  }
+  a{color:inherit}
+  img{max-width:100%}
+
+  /* ================== THANH TRÊN ================== */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--red);
+    color:var(--paper);
+    border-bottom:3px solid var(--gold);
+    box-shadow:0 2px 12px rgba(80,20,10,.25);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 24px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .seal{
+    width:42px;height:42px;border-radius:6px;
+    background:var(--gold);color:var(--red-deep);
+    display:grid;place-items:center;
+    font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.5px;
+    border:2px solid var(--paper);
+    transform:rotate(-4deg);
+  }
+  .brand b{font-family:var(--display);font-size:20px;letter-spacing:.5px;display:block;line-height:1.1}
+  .brand small{font-size:14px;color:var(--gold-soft);font-style:italic;letter-spacing:.3px}
+  .brand .logo{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--gold);transition:transform .4s}
+  .brand:hover .logo{transform:rotate(-12deg)}
+  .hero-brand{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+  .hero-brand .eyebrow{margin:0}
+  .hero-logo{width:110px;height:110px;flex:none;display:block;filter:drop-shadow(0 10px 14px rgba(80,20,10,.3))}
+  .scroll-progress{position:absolute;left:0;bottom:-3px;height:3px;width:0;background:linear-gradient(90deg,#f7b6c8,var(--gold-soft));transition:width .1s linear}
+  .foot-brand{display:flex;align-items:center;gap:18px}
+  .foot-brand h4{margin-bottom:4px}
+  .foot-logo{width:96px;height:96px;flex:none}
+  .foot-slogan{font-style:italic;color:var(--gold-soft);font-size:18px}
+
+  /* Hoa đào rơi: bông đào 5 cánh và cánh lẻ, lật xoay trong không gian */
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden;perspective:600px}
+  .petal{position:absolute;top:0;left:0;will-change:transform}
+  .petal svg{display:block;width:100%;height:100%;animation:tumble var(--f,4s) linear infinite;transform-style:preserve-3d;
+    filter:drop-shadow(0 2px 2px rgba(150,40,70,.18))}
+  .petal.alt svg{animation-direction:reverse}
+  @keyframes tumble{
+    0%{transform:rotateX(0) rotateY(0) rotateZ(0)}
+    50%{transform:rotateX(160deg) rotateY(60deg) rotateZ(180deg)}
+    100%{transform:rotateX(360deg) rotateY(0) rotateZ(360deg)}
+  }
+
+  /* Hiệu ứng cuộn đa dạng */
+  .reveal.from-left{transform:translateX(-40px)}
+  .reveal.from-right{transform:translateX(40px)}
+  .reveal.zoom{transform:scale(.92)}
+  .reveal.in.from-left,.reveal.in.from-right,.reveal.in.zoom{transform:none}
+  .gallery figure,.grid5 .card,.products .prod,.steps .step,.tip{opacity:0;transform:translateY(30px) scale(.97);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+  .stagger-in{opacity:1 !important;transform:none !important}
+  @media (prefers-reduced-motion:reduce){
+    .petals{display:none}
+    .reveal,.gallery figure,.grid5 .card,.products .prod,.steps .step,.tip{opacity:1 !important;transform:none !important;transition:none}
+  }
+  nav.menu{display:flex;gap:22px;font-size:15px}
+  nav.menu a{text-decoration:none;opacity:.92}
+  nav.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--serif);font-weight:700;font-size:16px;
+    padding:12px 22px;border-radius:999px;border:none;cursor:pointer;
+    text-decoration:none;transition:transform .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:var(--red-deep);box-shadow:0 4px 0 #a37812}
+  .btn-red{background:var(--red);color:var(--paper);box-shadow:0 4px 0 var(--red-deep)}
+  .btn-leaf{background:var(--leaf);color:var(--paper);box-shadow:0 4px 0 var(--leaf-deep)}
+  .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+  .topbar .btn{padding:8px 16px;font-size:14px}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* ================== HERO ================== */
+  .hero{position:relative;overflow:hidden;padding:72px 0 90px}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-block;font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--red);border-top:1px solid var(--red);border-bottom:1px solid var(--red);
+    padding:4px 0;margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:var(--display);font-weight:700;
+    font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-1px;
+    color:var(--red-deep);
+  }
+  .hero h1 em{font-style:italic;color:var(--leaf);display:block;font-size:.62em;letter-spacing:0;margin-top:8px}
+  .hero p.lead{font-size:20px;color:var(--ink-soft);max-width:540px;margin:24px 0 32px}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .hero .facts{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+  .hero .facts div{border-left:3px solid var(--gold);padding-left:12px}
+  .hero .facts b{font-family:var(--display);font-size:30px;color:var(--red);display:block;line-height:1}
+  .hero .facts span{font-size:14px;color:var(--ink-soft)}
+
+  /* Chiếc bánh chưng vẽ bằng CSS */
+  .cake-stage{position:relative;display:grid;place-items:center;min-height:420px}
+  .sun{
+    position:absolute;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft) 0%, rgba(241,207,107,.35) 45%, transparent 70%);
+  }
+  .cake{
+    position:relative;width:270px;height:270px;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.12) 0 30%, transparent 30%),
+      repeating-linear-gradient(28deg, rgba(0,0,0,.07) 0 2px, transparent 2px 14px),
+      linear-gradient(160deg, var(--leaf-soft), var(--leaf) 45%, var(--leaf-deep));
+    border-radius:10px;
+    box-shadow:
+      0 30px 40px -18px rgba(40,30,10,.55),
+      inset 0 0 0 6px rgba(30,74,27,.35),
+      inset 0 0 40px rgba(0,0,0,.25);
+    transform:rotate(-8deg);
+    animation:float 6s ease-in-out infinite;
+  }
+  .cake .lat{position:absolute;background:linear-gradient(90deg,#e6d4a3,var(--string),#e6d4a3);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .cake .lat.v{width:9px;top:-6px;bottom:-6px}
+  .cake .lat.h{height:9px;left:-6px;right:-6px;background:linear-gradient(180deg,#e6d4a3,var(--string),#e6d4a3)}
+  .cake .v1{left:32%}.cake .v2{left:64%}
+  .cake .h1{top:32%}.cake .h2{top:64%}
+  .cake .label{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(4deg);
+    background:var(--red);color:var(--gold-soft);
+    font-family:var(--display);font-weight:700;
+    width:96px;height:96px;display:grid;place-items:center;text-align:center;
+    font-size:15px;line-height:1.15;border:3px double var(--gold);border-radius:4px;
+    box-shadow:0 4px 10px rgba(0,0,0,.35);
+  }
+  .cake .label span{font-size:30px;display:block}
+  @keyframes float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-10px)}}
+  .hero-photo{position:relative;width:min(400px,92%);aspect-ratio:4/3;transform:rotate(3deg);
+    background:#fffaf0;padding:12px 12px 46px;box-shadow:0 26px 40px -16px rgba(40,30,10,.5);animation:sway 7s ease-in-out infinite}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-photo figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-style:italic;color:var(--ink-soft);font-size:16px}
+  .hero-photo .stamp{position:absolute;right:-22px;top:-22px;width:92px;height:92px;border-radius:50%;
+    background:var(--red);color:var(--gold-soft);display:grid;place-items:center;text-align:center;
+    font-weight:700;font-size:14px;line-height:1.15;border:3px double var(--gold);transform:rotate(-12deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+  .hero-photo .stamp b{font-size:24px;display:block}
+  @keyframes sway{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-8px)}}
+
+  /* Chủ cơ sở */
+  .owner .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:center}
+  .owner-frame{position:relative;max-width:380px;margin:0 auto}
+  .owner-frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:3px solid var(--gold);border-radius:200px 200px 8px 8px}
+  .owner-frame img{position:relative;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:60% 20%;
+    border-radius:200px 200px 8px 8px;border:6px solid #fffaf0;box-shadow:0 20px 40px -14px rgba(80,20,10,.45)}
+  .owner-frame .name{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;
+    background:var(--red);color:var(--paper);padding:8px 22px;border-radius:999px;font-size:17px;font-weight:700;border:2px solid var(--gold)}
+  .owner h2{font-size:clamp(32px,4.4vw,50px);color:var(--red-deep);line-height:1.08;margin:8px 0 18px}
+  .verse{position:relative;margin-top:26px;padding:22px 26px 22px 30px;background:#fbf5e6;
+    border-left:5px solid var(--leaf);border-radius:0 8px 8px 0;box-shadow:6px 6px 0 rgba(179,38,30,.12)}
+  .verse::before{content:"❀";position:absolute;top:-16px;left:18px;font-size:26px;color:#e97798;background:var(--paper);padding:0 6px;line-height:1}
+  .verse p{font-style:italic;font-size:21px;line-height:1.75;color:var(--leaf-deep);margin:0}
+  .verse p span{display:block;white-space:nowrap;font-size:clamp(13px,6cqi,20px)}
+  .verse p{container-type:inline-size;font-size:16px;min-width:0}
+  .verse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:18px;align-items:center}
+  .verse-art{width:100%;max-width:240px;height:auto;justify-self:center;display:block}
+  .verse-art .steam{animation:steam 3.2s ease-in-out infinite;transform-origin:center bottom}
+  .verse-art .s2{animation-delay:1s}.verse-art .s3{animation-delay:2s}
+  @keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
+  .verse-art .fire{animation:flicker .9s ease-in-out infinite alternate;transform-origin:96px 180px}
+  @keyframes flicker{from{transform:scaleY(.92)}to{transform:scaleY(1.06)}}
+  @media (max-width:560px){
+    .verse{grid-template-columns:minmax(0,1fr)}
+    .verse-art{max-width:200px}
+  }
+  .verse p span.luc{padding-left:1.6em}
+
+  /* Thư viện ảnh */
+  .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:16px}
+  .gallery figure{position:relative;overflow:hidden;border-radius:6px;border:2px solid var(--ink);margin:0}
+  .gallery figure.big{grid-column:span 2;grid-row:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .gallery figure:hover img{transform:scale(1.06)}
+  .gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:var(--paper);font-size:16px;
+    background:linear-gradient(transparent,rgba(30,20,10,.75))}
+
+  /* Bản đồ */
+  .map-card{display:block;position:relative;margin-top:22px;border-radius:6px;overflow:hidden;border:3px solid var(--gold);
+    height:clamp(180px,24vh,230px);text-decoration:none;transition:transform .2s}
+  .map-card:hover{transform:translateY(-3px)}
+  .map-card svg{width:100%;height:100%;display:block}
+  .map-card .pin{position:absolute;left:55%;top:28%;font-size:40px;transform:translate(-50%,-50%);animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{margin-top:0}50%{margin-top:-8px}}
+  .map-card .map-cta{position:absolute;left:12px;right:12px;bottom:12px;background:var(--red-deep);color:var(--gold-soft);
+    padding:10px 14px;border-radius:999px;text-align:center;font-weight:700;font-size:16px}
+  .addr-link{text-decoration:none;border-bottom:1px solid var(--gold)}
+  .blossom{position:absolute;font-size:28px;animation:drift 9s linear infinite;opacity:.9}
+  @keyframes drift{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(460px) rotate(360deg);opacity:0}}
+
+  /* ================== VIỀN TRANG TRÍ ================== */
+  .divider{height:22px;background:
+    radial-gradient(circle at 11px 11px, var(--red) 4px, transparent 5px) 0 0/44px 22px,
+    linear-gradient(var(--gold),var(--gold)) 0 10px/100% 2px no-repeat;opacity:.85}
+
+  section{padding:88px 0}
+  .sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+  .sec-head .num{font-family:var(--display);color:var(--gold);font-size:15px;letter-spacing:4px}
+  .sec-head h2{font-family:var(--display);font-size:clamp(32px,4.4vw,50px);color:var(--red-deep);line-height:1.1;margin:8px 0 14px}
+  .sec-head p{color:var(--ink-soft)}
+
+  /* ================== CÂU CHUYỆN ================== */
+  .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+  .story h2{font-family:var(--display);font-size:clamp(32px,4.4vw,50px);color:var(--red-deep);line-height:1.08;margin:8px 0 22px}
+  .story p{margin-bottom:16px}
+  .dropcap::first-letter{font-family:var(--display);float:left;font-size:72px;line-height:.85;padding:6px 10px 0 0;color:var(--red)}
+  .timeline{list-style:none;border-left:2px dashed var(--red);padding-left:28px;margin-top:8px}
+  .timeline li{position:relative;margin-bottom:30px}
+  .timeline li::before{content:"";position:absolute;left:-38px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--red)}
+  .timeline b{font-family:var(--display);font-size:22px;color:var(--leaf)}
+  .timeline p{font-size:16px;color:var(--ink-soft);margin:2px 0 0}
+  .quote{
+    margin-top:28px;padding:22px 26px;background:var(--red);color:var(--paper);
+    font-family:var(--display);font-style:italic;font-size:21px;line-height:1.45;
+    border-radius:4px;position:relative;
+  }
+  .quote::before{content:"“";position:absolute;top:-24px;left:12px;font-size:90px;color:var(--gold)}
+
+  /* ================== BÍ QUYẾT ================== */
+  .secrets{background:linear-gradient(180deg, transparent, rgba(47,107,42,.07) 20%, rgba(47,107,42,.07) 80%, transparent)}
+  .grid5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{
+    background:#fbf5e6;border:1px solid rgba(43,26,16,.15);border-radius:6px;
+    padding:28px 24px;position:relative;
+    box-shadow:6px 6px 0 rgba(179,38,30,.12);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 rgba(179,38,30,.2)}
+  .card .ico{font-size:30px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+    background:var(--bg,#fff7e0);border:2px solid var(--c,var(--gold))}
+  .card{border-top:6px solid var(--c,var(--gold));background:linear-gradient(180deg,var(--bg,#fbf5e6) 0,#fbf5e6 55%)}
+  /* Hình chìm minh họa từng mục, độ mờ 20% */
+  .card > *{position:relative;z-index:1}
+  .card > .sticker{position:absolute;z-index:2}
+  .card > .wm{position:absolute;z-index:0;right:10px;bottom:10px;width:132px;height:132px;opacity:.2;
+    color:var(--c,var(--gold));pointer-events:none}
+  .card > .wm svg{width:100%;height:100%;display:block}
+  .card.wide > .wm{width:170px;height:170px;right:22px;bottom:14px}
+  @media (max-width:700px){ .card > .wm{width:104px;height:104px} .card.wide > .wm{width:120px;height:120px} }
+  .grid5 .card:not(.wide) h3{color:color-mix(in srgb,var(--c,#1e4a1b) 70%,#1e2a10)}
+  .sticker{position:absolute;top:-14px;right:16px;z-index:2;
+    background:var(--c,var(--gold));color:#fff;font-weight:700;font-size:14px;letter-spacing:.3px;
+    padding:6px 14px 6px 12px;border-radius:4px 14px 4px 14px;transform:rotate(3deg);
+    box-shadow:0 3px 0 rgba(0,0,0,.18), 0 0 0 2px #fffaf0, 0 0 0 3px var(--c,var(--gold))}
+  .sticker::before{content:"✦ ";font-size:11px;opacity:.85}
+  .card:nth-child(even) .sticker{transform:rotate(-3deg)}
+  .card.wide .sticker{color:var(--red-deep)}
+  .card.wide{background:var(--leaf)}
+  .sec-head h2.one-line{white-space:nowrap;font-size:clamp(16px,5.2vw,48px)}
+  .secrets .sec-head{max-width:none}
+  .grid5{row-gap:34px;padding-top:10px}
+
+  /* Menu thu gọn cho điện thoại, iPad */
+  .menu-toggle{display:none;width:44px;height:44px;border:2px solid var(--gold);border-radius:10px;background:transparent;cursor:pointer;
+    flex-direction:column;justify-content:center;align-items:center;gap:5px}
+  .menu-toggle span{display:block;width:20px;height:2px;background:var(--paper);transition:.25s}
+  .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  html,body{overflow-x:hidden}
+  body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  .card h3{font-family:var(--display);font-size:23px;color:var(--leaf-deep);margin:10px 0 8px}
+  .card p{font-size:16px;color:var(--ink-soft)}
+  .card.wide{grid-column:span 2;background:var(--leaf);color:var(--paper);box-shadow:6px 6px 0 var(--gold)}
+  .card.wide h3{color:var(--gold-soft)}
+  .card.wide p{color:#e9efdc}
+
+  /* ================== QUY TRÌNH ================== */
+  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+  .step{text-align:center;padding:0 12px;position:relative}
+  .step::after{content:"";position:absolute;top:34px;right:-14px;width:28px;border-top:2px dotted var(--red)}
+  .step:last-child::after{display:none}
+  .step .dot{
+    counter-increment:s;width:68px;height:68px;margin:0 auto 14px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--red);display:grid;place-items:center;
+    font-family:var(--display);font-size:28px;color:var(--red);
+  }
+  .step .dot::before{content:counter(s)}
+  .step h4{font-family:var(--display);font-size:19px;color:var(--red-deep)}
+  .step p{font-size:15px;color:var(--ink-soft)}
+
+  /* ================== SẢN PHẨM ================== */
+  .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .prod{
+    background:#fffaf0;border-radius:8px;overflow:hidden;
+    border:2px solid var(--ink);display:flex;flex-direction:column;
+  }
+  .prod .pic{height:210px;display:grid;place-items:center;position:relative;
+    background:repeating-linear-gradient(45deg, var(--paper-2) 0 10px, var(--paper) 10px 20px)}
+  .mini{width:104px;height:104px;border-radius:6px;transform:rotate(-6deg);position:relative;
+    background:repeating-linear-gradient(28deg, rgba(0,0,0,.08) 0 2px, transparent 2px 12px),linear-gradient(160deg,var(--leaf-soft),var(--leaf) 50%,var(--leaf-deep));
+    box-shadow:0 14px 16px -8px rgba(0,0,0,.45)}
+  .mini::before,.mini::after{content:"";position:absolute;background:var(--string)}
+  .mini::before{left:46%;top:-4px;bottom:-4px;width:6px}
+  .mini::after{top:46%;left:-4px;right:-4px;height:6px}
+  .mini.sm{width:78px;height:78px}
+  .mini.gac{background:repeating-linear-gradient(28deg, rgba(0,0,0,.08) 0 2px, transparent 2px 12px),linear-gradient(160deg,#e7663c,#b3261e 55%,#7d1610)}
+  .stack{display:flex;gap:6px}
+  .tag{position:absolute;top:12px;left:12px;background:var(--red);color:var(--paper);font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:3px}
+  .prod .body{padding:22px;flex:1;display:flex;flex-direction:column}
+  .prod h3{font-family:var(--display);font-size:24px;color:var(--red-deep)}
+  .prod .spec{font-size:14px;color:var(--leaf);letter-spacing:.5px;margin:2px 0 10px}
+  .prod p{font-size:16px;color:var(--ink-soft);flex:1}
+  .prod .price{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(43,26,16,.3)}
+  .prod .price b{font-family:var(--display);font-size:26px;color:var(--red)}
+  .prod .price button{font-size:14px;padding:8px 16px}
+
+  /* ================== THƯỞNG THỨC ================== */
+  .enjoy .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+  .tip{border-top:6px solid var(--gold);padding-top:18px}
+  .tip h3{font-family:var(--display);font-size:24px;color:var(--red-deep);margin-bottom:8px}
+  .tip ul{padding-left:20px;font-size:16px;color:var(--ink-soft)}
+  .tip li{margin-bottom:6px}
+
+  /* ================== ĐẶT HÀNG ================== */
+  .order{background:var(--red);color:var(--paper);position:relative}
+  .order::before,.order::after{content:"";position:absolute;left:0;right:0;height:16px;
+    background:radial-gradient(circle at 8px 0, var(--paper) 8px, transparent 9px) 0 0/16px 16px repeat-x}
+  .order::before{top:0}
+  .order::after{bottom:0;transform:rotate(180deg)}
+  .order .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+  .order h2{font-family:var(--display);font-size:clamp(34px,4.6vw,54px);line-height:1.05;color:var(--gold-soft)}
+  .order .num{color:var(--gold);letter-spacing:4px;font-size:14px}
+  .order p{opacity:.92;margin:16px 0}
+  .contact-list{list-style:none;margin-top:24px}
+  .contact-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(246,236,214,.2)}
+  .contact-list .k{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.75;min-width:96px;padding-top:3px}
+  .contact-list .v{font-family:var(--display);font-size:20px}
+  .contact-list a{text-decoration:none;border-bottom:1px solid var(--gold)}
+  form.ticket{
+    background:var(--paper);color:var(--ink);border-radius:6px;padding:30px;
+    box-shadow:10px 10px 0 var(--red-deep);position:relative;
+  }
+  form.ticket h3{font-family:var(--display);font-size:26px;color:var(--red-deep);margin-bottom:4px}
+  form.ticket .sub{font-size:15px;color:var(--ink-soft);margin-bottom:18px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:700;margin-bottom:4px;color:var(--ink-soft)}
+  .field input,.field select,.field textarea{
+    width:100%;font-family:var(--serif);font-size:17px;padding:10px 12px;
+    border:1.5px solid rgba(43,26,16,.35);border-radius:4px;background:#fffaf0;color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);border-color:var(--red)}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .qty-rows{display:grid;gap:8px}
+  .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#fffaf0;border:1px dashed rgba(43,26,16,.3);border-radius:4px;font-size:16px}
+  .qty input{width:72px;text-align:center;padding:6px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 18px;font-size:16px}
+  .total b{font-family:var(--display);font-size:28px;color:var(--red)}
+  .form-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .note{font-size:13px;color:var(--ink-soft);margin-top:12px}
+  .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);opacity:0;
+    background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:15px;transition:.3s;z-index:99;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ================== FAQ ================== */
+  .faq{max-width:820px;margin:0 auto}
+  details{border-bottom:1px solid rgba(43,26,16,.2);padding:18px 0}
+  summary{cursor:pointer;font-family:var(--display);font-size:21px;color:var(--red-deep);list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--gold);font-size:28px;line-height:1;transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:10px;color:var(--ink-soft);font-size:17px}
+
+  /* ================== CHÂN TRANG ================== */
+  footer{background:var(--leaf-deep);color:#e4ead6;padding:48px 0 30px;font-size:15px}
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:36px}
+  footer h4{font-family:var(--display);color:var(--gold-soft);font-size:19px;margin-bottom:10px}
+  footer a{text-decoration:none}
+  footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;margin-top:10px;font-size:13px;opacity:.7}
+
+  /* Nút gọi nổi trên điện thoại */
+  .float-call{position:fixed;right:18px;bottom:76px;z-index:60;display:flex;flex-direction:column;gap:10px}
+  .float-call a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:13px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .float-call .z{background:#0068ff}
+  .float-call .p{background:var(--red);animation:ring 2.2s infinite}
+  @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.5)}50%{box-shadow:0 0 0 12px rgba(179,38,30,0)}}
+
+  /* Hiệu ứng xuất hiện */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ================== RESPONSIVE ================== */
+  @media (max-width:1100px){
+    nav.menu{gap:14px;font-size:14px}
+  }
+  /* iPad dọc và màn hình vừa */
+  @media (max-width:960px){
+    .menu-toggle{display:flex}
+    nav.menu{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+      background:var(--red-deep);border-bottom:3px solid var(--gold);font-size:18px;
+      max-height:0;overflow:hidden;transition:max-height .35s ease}
+    nav.menu.open{max-height:420px}
+    nav.menu a{padding:14px 24px;border-top:1px solid rgba(246,236,214,.15)}
+    .hero{padding:48px 0 64px}
+    .hero .wrap,.story .wrap,.order .wrap,.owner .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+    footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+    footer .foot-brand{grid-column:1/-1}
+    .cake-stage{min-height:0;padding:10px 0 20px}
+    .hero-photo{width:min(460px,86%)}
+    .owner-frame{max-width:320px}
+    .gallery{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:180px}
+    .grid5,.products,.enjoy .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .products .prod:last-child{grid-column:1/-1}
+    .card.wide{grid-column:1/-1}
+    section{padding:64px 0}
+  }
+  /* Điện thoại */
+  @media (max-width:700px){
+    body{font-size:17px}
+    .wrap{padding:0 18px}
+    .topbar .wrap{padding:8px 16px}
+    .topbar .btn{display:none}
+    .brand b{font-size:18px}
+    .brand small{font-size:12.5px}
+    .brand .logo{width:44px;height:44px}
+    .hero{padding:32px 0 48px}
+    .hero h1{font-size:clamp(40px,12vw,56px)}
+    .hero p.lead{font-size:18px;margin:18px 0 24px}
+    .hero .ctas .btn{flex:1 1 100%;justify-content:center}
+    .hero .facts{gap:16px;margin-top:28px}
+    .hero .facts div{flex:1 1 30%}
+    .hero .facts b{font-size:24px}
+    .hero-brand{gap:12px}
+    .hero-logo{width:72px;height:72px}
+    .hero-photo{width:90%;padding:8px 8px 38px}
+    .hero-photo .stamp{width:72px;height:72px;right:-8px;top:-16px;font-size:12px}
+    .hero-photo .stamp b{font-size:19px}
+    section{padding:52px 0}
+    .sec-head{margin-bottom:36px}
+    .grid5,.products,.enjoy .wrap{grid-template-columns:minmax(0,1fr)}
+    .verse{padding:20px 18px 20px 20px}
+    .verse p{font-size:15px}
+    .grid5{row-gap:30px}
+    .products .prod:last-child{grid-column:auto}
+    .card{padding:24px 20px}
+    .steps{grid-template-columns:minmax(0,1fr);gap:16px}
+    .step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:14px;text-align:left;padding:0}
+    .step .dot{width:52px;height:52px;margin:0;font-size:22px;grid-row:span 2}
+    .step::after{display:none}
+    .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
+    .gallery figcaption{font-size:14px;padding:18px 10px 8px}
+    .owner .wrap{gap:48px}
+    .owner-frame{max-width:260px}
+    .order .wrap{gap:32px}
+    form.ticket{padding:22px 18px;box-shadow:6px 6px 0 var(--red-deep)}
+    .row2{grid-template-columns:minmax(0,1fr)}
+    .form-btns .btn{flex:1 1 100%;justify-content:center}
+    .contact-list li{flex-direction:column;gap:2px}
+    .contact-list .v{font-size:18px}
+    summary{font-size:19px}
+    footer .wrap{grid-template-columns:minmax(0,1fr)}
+    .foot-logo{width:72px;height:72px}
+    .float-call{right:12px;bottom:calc(72px + env(safe-area-inset-bottom))}
+    .float-call a{width:50px;height:50px}
+  }
+  @media (max-width:380px){
+    .brand b{font-size:16px}
+    .brand small{display:none}
+  }
+  /* Thiết bị cảm ứng: bỏ hiệu ứng rê chuột */
+  @media (hover:none){
+    .card:hover,.btn:hover,.map-card:hover{transform:none}
+    .gallery figure:hover img{transform:none}
+  }
+
+  /* ================== IN ẤN ================== */
+  @media print{
+    .topbar,.float-call,.toast,form.ticket .form-btns,.petals{display:none !important}
+    .gallery figure,.grid5 .card,.products .prod,.steps .step,.tip{opacity:1 !important;transform:none !important}
+    .reveal{opacity:1 !important;transform:none !important}
+    .cake{animation:none}
+    section{padding:28px 0;break-inside:avoid}
+    .card,.prod,details{break-inside:avoid}
+    details{display:block}
+    details p{display:block}
+    body{padding-bottom:0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img class="logo" src="logo.svg" alt="Logo Bánh chưng Mạnh Ninh">
+      <div><b>Bánh chưng Mạnh Ninh</b><small class="slogan">Gói trọn hồn Việt, nâng tầm vị xưa</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#cau-chuyen">Câu chuyện</a>
+      <a href="#chu-co-so">Chủ cơ sở</a>
+      <a href="#bi-quyet">Bí quyết</a>
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#thuong-thuc">Thưởng thức</a>
+      <a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
+    <a class="btn btn-gold" href="#dat-hang">Đặt bánh Tết</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="hero-brand">
+        <img class="hero-logo" src="logo.svg" alt="Logo Bánh chưng Mạnh Ninh">
+        <span class="eyebrow">Đặc sản Bờ Đậu · Thái Nguyên</span>
+      </div>
+      <h1>Bánh chưng<br>Mạnh Ninh<em>vuông vức tay gói, dẻo thơm vị Tết</em></h1>
+      <p class="lead">Nếp nương trắng tròn, lá dong rừng xanh ngọc, nhân đỗ bùi và thịt ba chỉ ướp tiêu. Từng chiếc bánh được gói vo bằng tay, không dùng khuôn, rồi luộc củi suốt 10 đến 12 tiếng theo đúng nghề làng Bờ Đậu.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#dat-hang">Đặt bánh ngay</a>
+        <a class="btn btn-ghost" href="#cau-chuyen">Câu chuyện làng nghề</a>
+      </div>
+      <div class="facts">
+        <div><b>60+</b><span>năm nghề làng Bờ Đậu</span></div>
+        <div><b>10–12h</b><span>luộc củi liên tục</span></div>
+        <div><b>0</b><span>khuôn gỗ, gói tay hoàn toàn</span></div>
+      </div>
+    </div>
+    <div class="cake-stage" aria-hidden="true">
+      <div class="sun"></div>
+      <figure class="hero-photo">
+        <img src="images/IMG_8677.JPG" alt="Mẹt bánh chưng Mạnh Ninh gói lá dong buộc lạt">
+        <figcaption>Vuông vức, xanh lá dong, chặt tay</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ CÂU CHUYỆN ============ -->
+<section class="story" id="cau-chuyen">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-head" style="text-align:left;margin:0"><span class="num">01 · CÂU CHUYỆN</span></div>
+      <h2>Từ ngã ba quốc lộ 3 đến mâm cỗ Tết khắp miền Bắc</h2>
+      <p class="dropcap">Làng Bờ Đậu nằm bên quốc lộ 3, xưa thuộc huyện Phú Lương, nay thuộc xã Vô Tranh, cách trung tâm Thái Nguyên chừng hai mươi cây số. Vào những năm 1960, cụ Nguyễn Thị Xuân bắt đầu gói bánh bán cho cánh lái xe và khách đi đường xuôi ngược. Chiếc bánh dền, dẻo, thơm ngậy được truyền tai nhau, người trong làng học theo, và Bờ Đậu dần trở thành làng nghề với hàng trăm hộ đỏ lửa quanh năm.</p>
+      <p>Bánh chưng Mạnh Ninh là một trong những gia đình nối nghề ấy. Chúng tôi giữ cách làm của làng: chọn nếp kỹ, gói tay không khuôn, luộc bằng củi và nước giếng khơi, để mỗi chiếc bánh mang đúng hương vị mà người Thái Nguyên vẫn tự hào.</p>
+      <div class="quote">Bóc lớp lá dong, thấy màu xanh ngọc thấm vào tận lõi nếp, đó là lúc biết bánh Bờ Đậu đã chín tới.</div>
+    </div>
+    <ol class="timeline reveal">
+      <li><b>Những năm 1960</b><p>Cụ Nguyễn Thị Xuân gói những mẻ bánh đầu tiên bán cho khách qua đường trên quốc lộ 3.</p></li>
+      <li><b>Làng học nghề</b><p>Tiếng lành đồn xa, các hộ trong làng cùng gói bánh, giữ chung một kỹ thuật gói vo không khuôn.</p></li>
+      <li><b>Thương hiệu Bờ Đậu</b><p>Bánh chưng Bờ Đậu được biết đến như một đặc sản của Thái Nguyên, nhộn nhịp nhất vào dịp cận Tết.</p></li>
+      <li><b>Bánh chưng Mạnh Ninh</b><p>Gia đình Mạnh Ninh tiếp nối nghề, nhận đặt bánh ăn hằng ngày, bánh cỗ và bánh biếu Tết, giao tận nơi.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CHỦ CƠ SỞ ============ -->
+<section class="owner" id="chu-co-so">
+  <div class="wrap">
+    <div class="owner-frame reveal">
+      <img src="images/chu-co-so.jpeg" alt="Chủ cơ sở Bánh chưng Mạnh Ninh">
+      <span class="name">Chủ cơ sở Mạnh Ninh</span>
+    </div>
+    <div class="reveal">
+      <div class="sec-head" style="text-align:left;margin:0"><span class="num">NGƯỜI GIỮ LỬA</span></div>
+      <h2>Mỗi chiếc bánh là một lời hứa của người làng Bờ Đậu</h2>
+      <p>Bên bếp củi đỏ lửa ven quốc lộ 3, chủ cơ sở Mạnh Ninh tự tay chọn từng mẻ nếp, từng tàu lá dong và giữ cách gói vo truyền thống mà người làng đã trao lại qua nhiều thế hệ. Với người giữ nghề, bánh ngon không có đường tắt: nếp phải chọn kỹ, gói phải chặt tay, luộc phải đủ giờ.</p>
+      <p>Mỗi chiếc bánh rời bếp nhà Mạnh Ninh đều được làm như để dâng lên mâm cỗ nhà mình. Bao năm đứng bếp, niềm vui lớn nhất của người giữ nghề vẫn là khoảnh khắc bóc lớp lá dong, thấy màu xanh ngọc đã thấm vào tận lõi nếp. Đó là lúc biết mẻ bánh Bờ Đậu đã chín tới, và một mùa Tết nữa lại được gói trọn.</p>
+      <blockquote class="verse">
+        <p><span class="luc">Tay bóc lớp lá dong xanh,</span>
+        <span>Màu xanh ngọc thấm ngọn ngành nếp thơm.</span>
+        <span class="luc">Bao đêm thức lửa bên rơm,</span>
+        <span>Mới hay bánh chín, ấm cơm tình làng.</span>
+        <span class="luc">Giữ nghề như giữ lửa vàng,</span>
+        <span>Truyền tay con cháu rỡ ràng vị xưa.</span></p>
+        <svg class="verse-art" viewBox="0 0 220 200" role="img" aria-label="Nồi bánh chưng luộc trên bếp củi dưới cành đào">
+          <!-- Cành đào -->
+          <path d="M220 18 C 190 22 170 30 150 46 M186 25 C 178 12 170 8 160 6 M168 36 C 160 40 150 38 142 30" stroke="#7a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="#f6a9bf" stroke="#e4789a" stroke-width=".6">
+            <g transform="translate(150 46)"><circle cx="0" cy="-5" r="4"/><circle cx="4.8" cy="-1.5" r="4"/><circle cx="3" cy="4" r="4"/><circle cx="-3" cy="4" r="4"/><circle cx="-4.8" cy="-1.5" r="4"/><circle r="2.2" fill="#d14b72"/></g>
+            <g transform="translate(160 6)"><circle cx="0" cy="-4" r="3.4"/><circle cx="4" cy="-1.2" r="3.4"/><circle cx="2.5" cy="3.4" r="3.4"/><circle cx="-2.5" cy="3.4" r="3.4"/><circle cx="-4" cy="-1.2" r="3.4"/><circle r="1.8" fill="#d14b72"/></g>
+            <g transform="translate(142 30)"><circle cx="0" cy="-4" r="3.4"/><circle cx="4" cy="-1.2" r="3.4"/><circle cx="2.5" cy="3.4" r="3.4"/><circle cx="-2.5" cy="3.4" r="3.4"/><circle cx="-4" cy="-1.2" r="3.4"/><circle r="1.8" fill="#d14b72"/></g>
+            <g transform="translate(196 22)"><circle cx="0" cy="-4" r="3.4"/><circle cx="4" cy="-1.2" r="3.4"/><circle cx="2.5" cy="3.4" r="3.4"/><circle cx="-2.5" cy="3.4" r="3.4"/><circle cx="-4" cy="-1.2" r="3.4"/><circle r="1.8" fill="#d14b72"/></g>
+            <ellipse cx="174" cy="30" rx="3" ry="4.5" fill="#9fcf7a" stroke="none" transform="rotate(30 174 30)"/>
+          </g>
+          <!-- Khói -->
+          <g fill="none" stroke="#c9b48c" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+            <path class="steam" d="M70 62 c -8 -8 8 -14 0 -24 c -6 -8 6 -12 2 -20"/>
+            <path class="steam s2" d="M96 58 c -8 -8 8 -14 0 -24 c -6 -8 6 -12 2 -20"/>
+            <path class="steam s3" d="M122 62 c -8 -8 8 -14 0 -24 c -6 -8 6 -12 2 -20"/>
+          </g>
+          <!-- Nồi bánh -->
+          <path d="M40 76 L152 76 L144 146 Q 96 158 48 146 Z" fill="#5b4636"/>
+          <path d="M44 84 L148 84" stroke="#7a6250" stroke-width="2"/>
+          <path d="M47 128 Q 96 138 145 128" stroke="#4a382b" stroke-width="2" fill="none"/>
+          <ellipse cx="96" cy="76" rx="58" ry="11" fill="#7a6250"/>
+          <ellipse cx="96" cy="76" rx="52" ry="8" fill="#3b2c20"/>
+          <!-- Bánh trong nồi -->
+          <g stroke="#f3e3b5" stroke-width="1.4">
+            <rect x="52" y="62" width="20" height="16" rx="2" fill="#3f8a34" transform="rotate(-8 62 70)"/>
+            <rect x="74" y="60" width="20" height="16" rx="2" fill="#4f9a3d" transform="rotate(5 84 68)"/>
+            <rect x="96" y="61" width="20" height="16" rx="2" fill="#3f8a34" transform="rotate(-4 106 69)"/>
+            <rect x="118" y="63" width="20" height="16" rx="2" fill="#4f9a3d" transform="rotate(9 128 71)"/>
+          </g>
+          <g stroke="#f3e3b5" stroke-width="1.2">
+            <path d="M62 62 V78 M84 60 V76 M106 61 V77 M128 63 V79"/>
+          </g>
+          <path d="M34 82 q -8 0 -8 8 M158 82 q 8 0 8 8" stroke="#5b4636" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Bếp củi -->
+          <g fill="#8a6a4a">
+            <rect x="36" y="150" width="16" height="30" rx="2"/>
+            <rect x="140" y="150" width="16" height="30" rx="2"/>
+          </g>
+          <g class="fire">
+            <path d="M70 180 C 62 166 74 160 76 148 C 82 160 90 164 84 180 Z" fill="#f08a24"/>
+            <path d="M92 180 C 82 162 96 154 98 140 C 106 156 114 162 106 180 Z" fill="#e8501e"/>
+            <path d="M112 180 C 106 168 116 162 118 152 C 124 164 130 168 124 180 Z" fill="#f08a24"/>
+            <path d="M96 180 C 92 170 98 166 100 158 C 104 168 108 172 104 180 Z" fill="#ffd25a"/>
+          </g>
+          <g stroke="#6b4a2c" stroke-width="7" stroke-linecap="round">
+            <path d="M58 186 L 136 176"/><path d="M60 176 L 138 188"/>
+          </g>
+          <path d="M10 192 H 210" stroke="#c9b48c" stroke-width="2" stroke-linecap="round"/>
+          <!-- Bánh đã bóc trên lá -->
+          <path d="M160 190 C 166 170 196 164 214 174 C 204 190 180 196 160 190 Z" fill="#4f9a3d"/>
+          <rect x="174" y="166" width="24" height="20" rx="2" fill="#a8d07a" stroke="#6fae4f" stroke-width="1.2"/>
+          <path d="M186 166 L198 176 L186 186 Z" fill="#f2d27a"/>
+          <rect x="187" y="172" width="6" height="7" fill="#c86a5a" opacity=".85"/>
+        </svg>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THƯ VIỆN ẢNH ============ -->
+<section id="hinh-anh" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num">HÌNH ẢNH</span><h2>Sắc xanh ngày Tết</h2></div>
+    <div class="gallery reveal">
+      <figure class="big"><img src="images/IMG_8673.JPG" alt="Nồi luộc bánh chưng xếp đầy bánh" loading="lazy"><figcaption>Nồi bánh xếp kín, chuẩn bị luộc củi</figcaption></figure>
+      <figure><img src="images/IMG_8680.JPG" alt="Bánh vừa vớt còn nghi ngút khói" loading="lazy"><figcaption>Vừa vớt, còn nghi ngút khói</figcaption></figure>
+      <figure><img src="images/IMG_8679.JPG" alt="Mẹt bánh nóng hổi" loading="lazy"><figcaption>Mẹt bánh nóng hổi</figcaption></figure>
+      <figure><img src="images/IMG_8675.JPG" alt="Bánh chưng cắt 8 miếng ăn kèm củ kiệu" loading="lazy"><figcaption>Cắt 8 miếng, ăn kèm củ kiệu</figcaption></figure>
+      <figure><img src="images/IMG_8676.JPG" alt="Miếng bánh chưng nhân đỗ thịt" loading="lazy"><figcaption>Nếp xanh, đỗ vàng, thịt béo</figcaption></figure>
+      <figure style="grid-column:span 2"><img src="images/IMG_8678.JPG" alt="Bánh chưng vuông xanh tươi" loading="lazy"><figcaption>Vuông vức, xanh tươi lá dong</figcaption></figure>
+      <figure style="grid-column:span 2"><img src="images/IMG_8674.JPG" alt="Mâm bánh chưng bên cành đào" loading="lazy"><figcaption>Bánh chưng bên cành đào ngày Tết</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÍ QUYẾT ============ -->
+<section class="secrets" id="bi-quyet">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">02 · BÍ QUYẾT</span>
+      <h2 class="one-line">Năm điều làm nên chiếc bánh Bờ Đậu</h2>
+      <p>Không có công thức bí mật nào thay được nguyên liệu tốt và đôi tay quen nghề.</p>
+    </div>
+    <div class="grid5">
+      <div class="card reveal" style="--c:#c99a2e;--bg:#fff7e0"><span class="sticker">Hạt ngọc nương</span><span class="wm" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M30 98 C 34 70 46 44 70 14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><g><ellipse cx="66" cy="14" rx="4" ry="8" transform="rotate(35 66 14)"/><ellipse cx="56" cy="22" rx="4" ry="8" transform="rotate(-20 56 22)"/><ellipse cx="68" cy="28" rx="4" ry="8" transform="rotate(60 68 28)"/><ellipse cx="50" cy="34" rx="4" ry="8" transform="rotate(-25 50 34)"/><ellipse cx="61" cy="40" rx="4" ry="8" transform="rotate(60 61 40)"/><ellipse cx="44" cy="47" rx="4" ry="8" transform="rotate(-30 44 47)"/><ellipse cx="55" cy="53" rx="4" ry="8" transform="rotate(60 55 53)"/><ellipse cx="40" cy="60" rx="4" ry="8" transform="rotate(-30 40 60)"/></g><path d="M34 86 C 18 76 10 60 12 44 C 24 54 32 68 34 86 Z" opacity=".8"/><path d="M33 78 C 50 74 62 64 66 52 C 52 56 40 64 33 78 Z" opacity=".8"/></svg></span><div class="ico">🌾</div><h3>Nếp nương chọn kỹ</h3><p>Nếp nương vùng Định Hóa hoặc nếp cái hoa vàng, hạt trắng tròn, đều tăm tắp. Ngâm qua đêm cho nở mềm, khi chín dẻo quện và thơm dịu.</p></div>
+      <div class="card reveal" style="--c:#2f7d32;--bg:#eef6e6"><span class="sticker">Xanh ngọc rừng</span><span class="wm" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M14 92 C 8 56 30 18 86 8 C 92 52 66 88 14 92 Z"/><g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M14 92 C 36 66 58 38 86 8"/><path d="M26 77 C 22 66 22 56 26 46"/><path d="M38 64 C 34 52 36 40 42 30"/><path d="M50 50 C 48 40 52 28 58 20"/><path d="M26 77 C 38 78 50 76 62 70"/><path d="M38 64 C 52 64 64 60 74 52"/><path d="M50 50 C 62 48 72 42 80 34"/></g><path d="M14 92 L 6 99" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span><div class="ico">🍃</div><h3>Lá dong rừng</h3><p>Lá dong bánh tẻ lấy từ vùng núi, rửa sạch lau khô. Màu xanh của lá thấm dần vào nếp, cho vỏ bánh sắc xanh ngọc tự nhiên.</p></div>
+      <div class="card reveal" style="--c:#d99a00;--bg:#fff4cc"><span class="sticker">Vàng ươm bùi</span><span class="wm" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M10 78 Q 50 98 90 78 Q 86 92 50 96 Q 14 92 10 78 Z"/><g><ellipse cx="34" cy="62" rx="12" ry="9" transform="rotate(-20 34 62)"/><ellipse cx="58" cy="60" rx="12" ry="9" transform="rotate(15 58 60)"/><ellipse cx="46" cy="44" rx="12" ry="9" transform="rotate(-5 46 44)"/><ellipse cx="72" cy="42" rx="11" ry="8.5" transform="rotate(30 72 42)"/><ellipse cx="24" cy="40" rx="11" ry="8.5" transform="rotate(-35 24 40)"/><ellipse cx="54" cy="24" rx="10" ry="8" transform="rotate(10 54 24)"/></g><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M30 61 L38 63"/><path d="M54 59 L62 61"/><path d="M42 44 L50 44"/><path d="M68 41 L75 43"/><path d="M21 39 L27 41"/><path d="M51 24 L57 24"/></g></svg></span><div class="ico">🫘</div><h3>Đỗ xanh mẩy hạt</h3><p>Đỗ vỏ mỏng, vàng óng, đãi sạch và đồ chín, cho nhân bùi và mịn.</p></div>
+      <div class="card reveal" style="--c:#c2415a;--bg:#fdecee"><span class="sticker">Béo thơm tiêu</span><span class="wm" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M8 38 Q 50 26 92 38 L 92 76 Q 50 88 8 76 Z"/><g fill="none" stroke="#fff" stroke-width="3"><path d="M8 46 Q 50 34 92 46"/><path d="M8 58 Q 50 48 92 58" stroke-width="5"/><path d="M8 68 Q 50 58 92 68"/></g><g><circle cx="22" cy="18" r="4"/><circle cx="34" cy="12" r="3.4"/><circle cx="46" cy="18" r="4"/><circle cx="64" cy="14" r="3.4"/><circle cx="78" cy="20" r="4"/></g></svg></span><div class="ico">🥓</div><h3>Ba chỉ ướp tiêu</h3><p>Thịt ba chỉ tươi, nạc mỡ cân bằng, ướp muối và hạt tiêu. Luộc lâu, mỡ tan thấm vào nếp nên béo mà không ngấy.</p></div>
+      <div class="card wide reveal" style="--c:#f1cf6b"><span class="sticker">Tinh hoa tay nghề</span><span class="wm" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M22 10 Q 26 2 30 10 Q 34 18 30 24 M42 8 Q 46 0 50 8 Q 54 16 50 22 M62 10 Q 66 2 70 10 Q 74 18 70 24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="20" y="28" width="56" height="44" rx="4"/><g stroke="#1e4a1b" stroke-width="4"><path d="M38 26 V74 M58 26 V74 M18 44 H78 M18 58 H78"/></g><path d="M48 26 q 8 -10 16 -6 M48 26 q -6 -10 -14 -6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M12 92 L 88 92" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M30 92 C 24 84 30 78 34 74 C 34 82 40 82 40 92 Z M50 92 C 42 82 48 74 54 70 C 54 80 62 82 60 92 Z M70 92 C 64 84 70 78 74 74 C 74 82 80 82 78 92 Z"/></svg></span><div class="ico">✋</div><h3>Gói vo không khuôn, luộc củi nước giếng</h3><p>Người Bờ Đậu gói bánh hoàn toàn bằng tay, chỉ với lá dong và lạt giang, vậy mà chiếc bánh vẫn vuông chằn chặn, sắc cạnh. Gói chặt tay giúp hạt nếp nén đều, khi chín mịn như thạch. Bánh được luộc bằng củi với nước giếng khơi trong làng suốt 10 đến 12 tiếng, nên dền, không bị lại gạo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUY TRÌNH ============ -->
+<section id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">03 · QUY TRÌNH</span>
+      <h2>Một ngày làm bánh ở Mạnh Ninh</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="dot"></div><h4>Ngâm nếp</h4><p>Vo sạch, ngâm qua đêm cho hạt nở đều.</p></div>
+      <div class="step"><div class="dot"></div><h4>Sơ chế nhân</h4><p>Đồ chín đỗ xanh, thái thịt miếng to, ướp tiêu.</p></div>
+      <div class="step"><div class="dot"></div><h4>Gói vo</h4><p>Lót lá, xếp nếp, đỗ, thịt, nếp; gói tay và buộc lạt.</p></div>
+      <div class="step"><div class="dot"></div><h4>Luộc củi</h4><p>10 đến 12 tiếng liên tục, châm nước giếng đều tay.</p></div>
+      <div class="step"><div class="dot"></div><h4>Ép &amp; làm nguội</h4><p>Ép nhẹ cho ráo nước, để nguội rồi đóng gói giao khách.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ SẢN PHẨM ============ -->
+<section id="san-pham">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">04 · SẢN PHẨM</span>
+      <h2>Chọn bánh cho nhà mình</h2>
+      <p>Bánh làm mới theo đơn. Cận Tết đơn rất đông, nên đặt sớm để giữ ngày giao.</p>
+    </div>
+    <div class="products" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ============ THƯỞNG THỨC ============ -->
+<section class="enjoy" id="thuong-thuc">
+  <div class="sec-head reveal wrap" style="display:block">
+    <span class="num">05 · THƯỞNG THỨC &amp; BẢO QUẢN</span>
+    <h2>Ăn sao cho ngon, để sao cho lâu</h2>
+  </div>
+  <div class="wrap">
+    <div class="tip reveal"><h3>Cắt bánh</h3><ul><li>Dùng chính sợi lạt buộc bánh để cắt thành 8 miếng tam giác, miếng bánh không bị dính dao.</li><li>Ăn kèm dưa hành, củ kiệu hoặc giò chả cho đủ vị Tết.</li></ul></div>
+    <div class="tip reveal"><h3>Bảo quản</h3><ul><li>Để nơi thoáng mát, tránh nắng, dùng ngon nhất trong vài ngày đầu.</li><li>Muốn để lâu hơn thì bọc kín cho vào ngăn mát tủ lạnh; khi ăn hấp lại hoặc luộc lại cho bánh mềm.</li></ul></div>
+    <div class="tip reveal"><h3>Bánh chưng rán</h3><ul><li>Cắt lát dày vừa, rán vàng giòn hai mặt trên chảo ít dầu.</li><li>Lớp vỏ giòn rụm, bên trong vẫn dẻo, rất hợp những ngày se lạnh.</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ ĐẶT HÀNG ============ -->
+<section class="order" id="dat-hang">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="num">06 · ĐẶT HÀNG</span>
+      <h2>Đặt bánh chưng Mạnh Ninh</h2>
+      <p>Điền đơn bên cạnh, chúng tôi sẽ gọi lại xác nhận. Hoặc liên hệ trực tiếp:</p>
+      <ul class="contact-list">
+        <li><span class="k">Điện thoại</span><span class="v"><a id="cPhone" href="#">—</a></span></li>
+        <li><span class="k">Zalo</span><span class="v"><a id="cZalo" href="#" target="_blank" rel="noopener">—</a></span></li>
+        <li><span class="k">Địa chỉ</span><span class="v" id="cAddr">—</span></li>
+        <li><span class="k">Giao hàng</span><span class="v" id="cShip">—</span></li>
+      </ul>
+      <a class="map-card" id="mapLink" href="#" target="_blank" rel="noopener" aria-label="Mở chỉ đường trên Google Maps">
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="200" fill="#efe0c0"/>
+          <path d="M0 150 C80 120 140 160 220 110 S340 60 400 70" stroke="#d9a21b" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <path d="M0 150 C80 120 140 160 220 110 S340 60 400 70" stroke="#fff6dc" stroke-width="2" fill="none" stroke-dasharray="10 8"/>
+          <path d="M60 0 L120 200 M300 0 L260 200 M0 50 L400 30" stroke="#d8c79f" stroke-width="5" fill="none"/>
+          <circle cx="330" cy="160" r="26" fill="#7fa860" opacity=".5"/><circle cx="40" cy="40" r="30" fill="#7fa860" opacity=".45"/>
+          <text x="236" y="146" font-family="Times New Roman" font-size="13" fill="#8a1a14" font-style="italic">Quốc lộ 3</text>
+        </svg>
+        <span class="pin">📍</span>
+        <span class="map-cta">Chạm để chỉ đường trên Google Maps →</span>
+      </a>
+    </div>
+    <form class="ticket reveal" id="orderForm" onsubmit="return false">
+      <h3>Phiếu đặt bánh</h3>
+      <p class="sub">Đơn sẽ được soạn sẵn thành tin nhắn để bạn gửi qua Zalo hoặc SMS.</p>
+      <div class="row2">
+        <div class="field"><label for="fName">Họ tên</label><input id="fName" required placeholder="Nguyễn Văn A"></div>
+        <div class="field"><label for="fPhone">Số điện thoại</label><input id="fPhone" type="tel" required placeholder="09xx xxx xxx"></div>
+      </div>
+      <div class="field"><label>Số lượng</label><div class="qty-rows" id="qtyRows"></div></div>
+      <div class="row2">
+        <div class="field"><label for="fDate">Ngày muốn nhận</label><input id="fDate" type="date"></div>
+        <div class="field"><label for="fShip">Hình thức nhận</label>
+          <select id="fShip"><option>Giao tận nơi</option><option>Gửi xe khách / chuyển phát</option><option>Đến lấy tại cơ sở</option></select></div>
+      </div>
+      <div class="field"><label for="fAddr">Địa chỉ nhận</label><input id="fAddr" placeholder="Số nhà, xã/phường, tỉnh"></div>
+      <div class="field"><label for="fNote">Ghi chú</label><textarea id="fNote" rows="2" placeholder="Ví dụ: bánh biếu, cần đóng hộp quà..."></textarea></div>
+      <div class="total"><span>Tạm tính</span><b id="totalPrice">0đ</b></div>
+      <div class="form-btns">
+        <button class="btn btn-leaf" type="button" id="btnZalo">Gửi qua Zalo</button>
+        <button class="btn btn-red" type="button" id="btnSms">Gửi SMS</button>
+        <button class="btn btn-ghost" type="button" id="btnCopy">Sao chép đơn</button>
+      </div>
+      <p class="note">Giá có thể thay đổi theo thời điểm cận Tết. Cơ sở sẽ xác nhận lại giá và phí giao khi gọi cho bạn.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ HỎI ĐÁP ============ -->
+<section id="hoi-dap">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num">07 · HỎI ĐÁP</span><h2>Câu hỏi thường gặp</h2></div>
+    <div class="faq reveal">
+      <details open><summary>Vì sao bánh Bờ Đậu không dùng khuôn mà vẫn vuông?</summary><p>Đó là kỹ thuật gói vo truyền thống của làng. Người gói gấp lá, nén nếp và buộc lạt hoàn toàn bằng tay, nhờ kinh nghiệm nhiều năm nên bánh vẫn vuông vức, sắc cạnh và chặt tay hơn bánh gói khuôn.</p></details>
+      <details><summary>Bánh để được bao lâu?</summary><p>Ở nhiệt độ phòng nơi thoáng mát, bánh ngon nhất trong vài ngày đầu. Bọc kín và để ngăn mát tủ lạnh thì giữ được lâu hơn; trước khi ăn nên hấp hoặc luộc lại cho nếp mềm dẻo trở lại.</p></details>
+      <details><summary>Có giao bánh đi tỉnh xa không?</summary><p>Có. Bánh được đóng gói cẩn thận và gửi xe khách hoặc chuyển phát. Hãy ghi rõ địa chỉ và ngày muốn nhận trong phiếu đặt để cơ sở sắp xếp.</p></details>
+      <details><summary>Nên đặt bánh Tết trước bao lâu?</summary><p>Những ngày cận Tết làng làm bánh rất đông đơn. Nên đặt trước ít nhất một đến hai tuần để giữ đúng ngày giao mong muốn.</p></details>
+      <details><summary>Có nhận làm bánh biếu, bánh cỗ số lượng lớn?</summary><p>Có nhận. Với đơn số lượng lớn hoặc cần đóng hộp quà, vui lòng ghi chú trong phiếu hoặc gọi trực tiếp để được báo giá riêng.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">
+      <img class="foot-logo" src="logo.svg" alt="Logo Bánh chưng Mạnh Ninh">
+      <div>
+        <h4>Bánh chưng Mạnh Ninh</h4>
+        <p class="foot-slogan">Gói trọn hồn Việt, nâng tầm vị xưa</p>
+      </div>
+    </div>
+    <div>
+      <h4>Liên hệ</h4>
+      <p id="fPhoneFoot">—</p>
+      <p id="fAddrFoot">—</p>
+    </div>
+    <div>
+      <h4>Xem nhanh</h4>
+      <p><a href="#san-pham">Sản phẩm &amp; giá</a><br><a href="#thuong-thuc">Cách bảo quản</a><br><a href="#dat-hang">Đặt bánh</a></p>
+    </div>
+    <div class="copy">© <span id="yr"></span> Bánh chưng Mạnh Ninh · Gói trọn hồn Việt, nâng tầm vị xưa · Làng nghề bánh chưng Bờ Đậu</div>
+  </div>
+</footer>
+
+<div class="float-call">
+  <a class="z" id="floatZalo" href="#" target="_blank" rel="noopener">Zalo</a>
+  <a class="p" id="floatPhone" href="#">Gọi</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   THÔNG TIN CƠ SỞ: CHỈ CẦN SỬA Ở ĐÂY
+   - phone: số điện thoại (viết liền, không dấu cách)
+   - zalo: số Zalo (thường trùng số điện thoại)
+   - price: giá mỗi sản phẩm, đơn vị đồng (để 0 nếu muốn hiện "Liên hệ")
+   ========================================================= */
+const SHOP = {
+  name:    "Bánh chưng Mạnh Ninh",
+  phone:   "0362245708",
+  phoneText:"0362.245.708",
+  zalo:    "0362245708",
+  address: "JQV5+PPH, Quốc lộ 3, Vô Tranh, Thái Nguyên",
+  mapLink: "https://maps.app.goo.gl/gj6NJbxrLBc27ouY8",
+  shipping:"Giao tận nơi tại Thái Nguyên, gửi xe khách đi các tỉnh",
+  products: [
+    { id:"nho", name:"Bánh chưng cỡ nhỏ", spec:"Nhân đỗ thịt · ăn hằng ngày", price:40000,
+      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", tag:"Bán chạy",
+      img:"images/IMG_8676.JPG" },
+    { id:"vua", name:"Bánh chưng cỡ vừa", spec:"Nhân đỗ thịt · mâm cỗ", price:50000,
+      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", tag:"",
+      img:"images/IMG_8678.JPG" },
+    { id:"to", name:"Bánh chưng đặc biệt", spec:"Cỡ to · nhiều nhân thịt", price:60000,
+      desc:"Nếp chọn, nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", tag:"Ngày Tết",
+      img:"images/IMG_8674.JPG" }
+  ]
+};
+/* ========================================================= */
+
+const fmt = n => n ? n.toLocaleString("vi-VN") + "đ" : "Liên hệ";
+const $ = id => document.getElementById(id);
+
+// Liên hệ
+const telHref = "tel:" + SHOP.phone, zaloHref = "https://zalo.me/" + SHOP.zalo;
+$("cPhone").textContent = SHOP.phoneText; $("cPhone").href = telHref;
+$("cZalo").textContent = SHOP.phoneText;  $("cZalo").href = zaloHref;
+const addrLink = '<a class="addr-link" href="'+SHOP.mapLink+'" target="_blank" rel="noopener">📍 '+SHOP.address+'</a>';
+$("cAddr").innerHTML = addrLink;
+$("cShip").textContent = SHOP.shipping;
+$("fPhoneFoot").innerHTML = '<a href="'+telHref+'">☎ '+SHOP.phoneText+'</a>';
+$("mapLink").href = SHOP.mapLink;
+$("fAddrFoot").innerHTML = addrLink;
+$("floatPhone").href = telHref; $("floatZalo").href = zaloHref;
+$("yr").textContent = new Date().getFullYear();
+
+// Sản phẩm
+const grid = $("productGrid"), qtyRows = $("qtyRows");
+SHOP.products.forEach(p => {
+  const pic = '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">';
+  grid.insertAdjacentHTML("beforeend", `
+    <article class="prod reveal">
+      <div class="pic">${pic}${p.tag ? '<span class="tag" style="z-index:1">'+p.tag+'</span>' : ''}</div>
+      <div class="body">
+        <h3>${p.name}</h3><div class="spec">${p.spec}</div>
+        <p>${p.desc}</p>
+        <div class="price"><b>${fmt(p.price)}</b><button class="btn btn-red" data-add="${p.id}">Thêm vào đơn</button></div>
+      </div>
+    </article>`);
+  qtyRows.insertAdjacentHTML("beforeend", `
+    <div class="qty"><span>${p.name} <small style="color:var(--ink-soft)">(${fmt(p.price)})</small></span>
+    <input type="number" min="0" value="0" data-q="${p.id}" aria-label="Số lượng ${p.name}"></div>`);
+});
+
+function calc(){
+  let t = 0;
+  document.querySelectorAll("[data-q]").forEach(i => {
+    const p = SHOP.products.find(x => x.id === i.dataset.q);
+    t += (parseInt(i.value)||0) * p.price;
+  });
+  $("totalPrice").textContent = t ? t.toLocaleString("vi-VN")+"đ" : "Cơ sở báo giá";
+}
+qtyRows.addEventListener("input", calc); calc();
+
+grid.addEventListener("click", e => {
+  const id = e.target.dataset.add; if(!id) return;
+  const i = document.querySelector('[data-q="'+id+'"]');
+  i.value = (parseInt(i.value)||0) + 1; calc();
+  toast("Đã thêm 1 " + SHOP.products.find(x=>x.id===id).name);
+  $("dat-hang").scrollIntoView({behavior:"smooth"});
+});
+
+function buildOrder(){
+  const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
+  if(!name || !phone){ toast("Vui lòng nhập họ tên và số điện thoại"); return null; }
+  const items = [...document.querySelectorAll("[data-q]")]
+    .filter(i => (parseInt(i.value)||0) > 0)
+    .map(i => "- " + SHOP.products.find(x=>x.id===i.dataset.q).name + ": " + i.value);
+  if(!items.length){ toast("Vui lòng chọn số lượng bánh"); return null; }
+  return [
+    "ĐẶT BÁNH CHƯNG MẠNH NINH",
+    "Họ tên: " + name, "SĐT: " + phone,
+    ...items,
+    "Ngày nhận: " + ($("fDate").value || "chưa chọn"),
+    "Hình thức: " + $("fShip").value,
+    "Địa chỉ: " + ($("fAddr").value || "chưa ghi"),
+    $("fNote").value ? "Ghi chú: " + $("fNote").value : "",
+    "Tạm tính: " + $("totalPrice").textContent
+  ].filter(Boolean).join("\n");
+}
+async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true }catch(e){ return false } }
+
+$("btnCopy").onclick = async () => { const t = buildOrder(); if(t && await copyText(t)) toast("Đã sao chép đơn hàng"); };
+$("btnZalo").onclick = async () => {
+  const t = buildOrder(); if(!t) return;
+  await copyText(t); toast("Đã sao chép đơn, dán vào Zalo để gửi");
+  setTimeout(()=>window.open(zaloHref,"_blank"), 700);
+};
+$("btnSms").onclick = () => {
+  const t = buildOrder(); if(!t) return;
+  location.href = "sms:" + SHOP.phone + "?body=" + encodeURIComponent(t);
+};
+
+function toast(msg){ const el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2400); }
+
+// Hiệu ứng xuất hiện khi cuộn
+document.querySelectorAll(".story .reveal:first-child, .owner-frame").forEach(el => el.classList.add("from-left"));
+document.querySelectorAll(".story .timeline, .owner .reveal:last-child").forEach(el => el.classList.add("from-right"));
+document.querySelectorAll(".sec-head, .gallery, .quote").forEach(el => el.classList.add("zoom"));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  // Các thẻ con lần lượt hiện ra
+  e.target.querySelectorAll(".gallery figure,.card,.prod,.step,.tip").forEach((c,i) => {
+    c.style.transitionDelay = (i*90) + "ms"; c.classList.add("stagger-in");
+  });
+}), {threshold:.12});
+document.querySelectorAll(".reveal, .gallery, .grid5, .products, .steps, .enjoy .wrap").forEach(el => io.observe(el));
+
+// Thanh tiến trình và ảnh chính chuyển động theo cuộn
+const bar = $("scrollProgress"), heroPhoto = document.querySelector(".hero-photo");
+let lastY = scrollY, wind = 0;
+addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (scrollY / max * 100) + "%";
+  if(heroPhoto && scrollY < innerHeight) heroPhoto.style.translate = "0 " + (scrollY * .12) + "px";
+  wind += (scrollY - lastY) * .04; lastY = scrollY;
+}, {passive:true});
+
+// Hoa đào rơi, bay nghiêng theo hướng cuộn
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const layer = document.createElement("div"); layer.className = "petals"; document.body.appendChild(layer);
+  // Cánh đào có khía ở đầu, gốc đậm màu
+  const PET = 'M0 0 C -9 -5 -10 -17 -4 -21 L 0 -17.5 L 4 -21 C 10 -17 9 -5 0 0 Z';
+  const shades = [["#ffe4ec","#f29ab4"],["#fff0f4","#f6b3c6"],["#ffd6e2","#e97798"]];
+  function flowerSVG(c){
+    let p = "";
+    for(let k=0;k<5;k++) p += '<path d="'+PET+'" transform="rotate('+(k*72)+')" fill="url(#g'+c+')" stroke="#e48aa5" stroke-width=".5"/>';
+    let st = "";
+    for(let k=0;k<10;k++){ const a=k*36*Math.PI/180, r=6+(k%2)*2.5;
+      st += '<line x1="0" y1="0" x2="'+(Math.sin(a)*r).toFixed(1)+'" y2="'+(-Math.cos(a)*r).toFixed(1)+'" stroke="#c23d63" stroke-width=".7"/>'+
+            '<circle cx="'+(Math.sin(a)*r).toFixed(1)+'" cy="'+(-Math.cos(a)*r).toFixed(1)+'" r="1" fill="#f6c64a"/>'; }
+    return '<svg viewBox="-24 -24 48 48"><defs><radialGradient id="g'+c+'" cx="0" cy="0" r="22" gradientUnits="userSpaceOnUse">'+
+      '<stop offset="0" stop-color="'+shades[c][1]+'"/><stop offset=".55" stop-color="'+shades[c][0]+'"/><stop offset="1" stop-color="'+shades[c][1]+'"/></radialGradient></defs>'+
+      p + st + '<circle r="3.2" fill="#d14b72"/></svg>';
+  }
+  function petalSVG(c){
+    return '<svg viewBox="-12 -23 24 25"><defs><linearGradient id="h'+c+'" x1="0" y1="1" x2="0" y2="0">'+
+      '<stop offset="0" stop-color="'+shades[c][1]+'"/><stop offset=".6" stop-color="'+shades[c][0]+'"/></linearGradient></defs>'+
+      '<path d="'+PET+'" fill="url(#h'+c+')" stroke="#e48aa5" stroke-width=".5"/>'+
+      '<path d="M0 -1 C -1 -7 -1 -12 0 -16" stroke="#e48aa5" stroke-width=".5" fill="none"/></svg>';
+  }
+  const small = innerWidth < 700, N = small ? 12 : 22, petals = [];
+  for(let i=0;i<N;i++){
+    const el = document.createElement("span"), c = i % 3, isFlower = i % 4 === 0;
+    el.className = "petal" + (i % 2 ? " alt" : "");
+    const s = isFlower ? (small ? 20 : 24) + Math.random()*10 : (small ? 10 : 12) + Math.random()*8;
+    el.style.width = s+"px"; el.style.height = s+"px";
+    el.style.setProperty("--f", (isFlower ? 7 + Math.random()*5 : 3 + Math.random()*3).toFixed(1)+"s");
+    el.innerHTML = isFlower ? flowerSVG(c) : petalSVG(c); layer.appendChild(el);
+    petals.push({el, x:Math.random()*innerWidth, y:Math.random()*innerHeight - innerHeight,
+      vy:(isFlower ? .45 : .7) + Math.random()*.8, amp:18 + Math.random()*36, ph:Math.random()*6.28,
+      sp:.01 + Math.random()*.015, o:.75 + Math.random()*.25});
+  }
+  let W = innerWidth, H = innerHeight;
+  addEventListener("resize", () => { W = innerWidth; H = innerHeight; });
+  (function tick(){
+    wind *= .94;
+    for(const p of petals){
+      p.ph += p.sp; p.y += p.vy + Math.abs(wind)*.15; p.x += Math.sin(p.ph*.7)*.5 - wind*.6;
+      if(p.y > H + 40){ p.y = -40; p.x = Math.random()*W; }
+      if(p.x < -50) p.x = W + 30; if(p.x > W + 50) p.x = -30;
+      p.el.style.transform = "translate3d(" + (p.x + Math.sin(p.ph)*p.amp).toFixed(1) + "px," + p.y.toFixed(1) + "px,0)";
+      p.el.style.opacity = p.o;
+    }
+    requestAnimationFrame(tick);
+  })();
+}
+
+// Menu thu gọn
+const menuBtn = $("menuToggle"), menu = document.querySelector("nav.menu");
+menuBtn.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+});
+menu.addEventListener("click", e => { if(e.target.tagName === "A"){ menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+</script>
+</body>
+</html>
