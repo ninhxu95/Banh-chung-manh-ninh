@@ -43,11 +43,12 @@ section{padding:52px 0}
 .link{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* ================== DẢI TRÊN CÙNG & THANH ĐẦU ================== */
-.strip{display:block;overflow:hidden;background:var(--green);color:var(--cream);font-size:15px;line-height:1.45;padding:9px 0;text-decoration:none;white-space:nowrap}
-.strip:hover{background:var(--green-deep)}
-.strip-track{display:inline-flex;width:max-content;animation:marquee 22s linear infinite}
-.strip-track span{padding:0 28px}
+.strip{display:block;overflow:hidden;background:var(--red-deep);color:var(--cream);font-size:15px;line-height:1.45;padding:9px 0;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(242,207,107,.35)}
+.strip:hover{background:var(--red)}
+.strip-track{display:inline-flex;width:max-content;animation:marquee 38s linear infinite}
+.strip-track > span{padding:0 36px}
 .strip b{color:var(--gold)}
+.strip .sd{font-size:17px}
 .strip:hover .strip-track{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
@@ -370,4 +371,123 @@ footer p{margin-bottom:6px}
   .prod,.card,.step,.tip,.faq details{break-inside:avoid}
   footer{padding-bottom:24px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* Ảnh chủ cơ sở chưa tải được: hiện logo trên nền kem */
+.owner-photo img.img-missing{object-fit:contain;padding:18%;background:var(--cream-2);border:1px dashed var(--line)}
+
+/* ================== BỔ SUNG: LÀM NỔI BẬT SẢN PHẨM ================== */
+/* Phần đầu: viền Tết đỏ vàng, ảnh có lớp nắng ấm */
+.hero-img{position:relative}
+.hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(43,29,20,0) 55%,rgba(43,29,20,.28) 100%),radial-gradient(90% 70% at 70% 30%,rgba(255,214,140,.18),transparent 70%)}
+.hero-card{border-top:5px solid var(--red);box-shadow:0 -10px 24px rgba(60,30,10,.07),inset 0 3px 0 var(--gold)}
+/* Video nền đầu trang (nếu có images/hero.mp4) */
+.hero-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.12) contrast(1.04)}
+.hero-img img{object-position:50% 55%}
+
+/* Đồng hồ đếm ngược Tết + hạn chót */
+.countdown{display:flex;align-items:center;gap:14px;margin-top:4px;padding:12px 14px;background:#FFF1EF;border:1px solid #F1C6C0;border-left:5px solid var(--red);border-radius:var(--r)}
+.cd-num{flex:none;display:grid;place-items:center;width:68px;height:68px;border-radius:12px;background:var(--red);color:#fff;line-height:1}
+.cd-num b{font-family:var(--head);font-size:30px}
+.cd-num span{font-size:12px;margin-top:-10px;opacity:.9}
+.cd-text{min-width:0;line-height:1.4}
+.cd-text b{display:block;font-family:var(--head);font-size:19px;color:var(--red-deep)}
+.cd-text span{display:block;font-size:15px;color:var(--ink);font-weight:500}
+
+/* Chứng nhận */
+.certs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px}
+.certs img{height:52px;width:auto}
+.certs span{font-size:14px;font-weight:700;color:var(--green);background:#EAF4E2;border:1px solid #CFE3C3;border-radius:999px;padding:4px 12px}
+
+/* Nút hỏi giá combo qua Zalo / gọi */
+.prod .price{flex-wrap:wrap}
+.ask{display:flex;gap:6px;margin-left:auto}
+.ask a{display:inline-grid;place-items:center;height:42px;min-width:42px;padding:0 10px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;color:#fff}
+.ask-zalo{background:#0068FF}
+.ask-call{background:var(--green)}
+.ask-call svg{width:20px;height:20px;fill:#fff}
+.hero-stats{list-style:none;padding:16px 0 18px;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px dashed var(--line)}
+.hero-stats li{text-align:center;min-width:0}
+.hero-stats b{display:block;font-family:var(--head);font-size:clamp(20px,5vw,26px);color:var(--green);line-height:1.15}
+.hero-stats span{display:block;font-size:13px;color:var(--ink-2);line-height:1.35;margin-top:2px}
+
+/* Thẻ sản phẩm & ảnh: nhấc nhẹ khi rê chuột, ảnh phóng nhẹ */
+.prod{transition:transform .25s,box-shadow .25s}
+.prod .pic{overflow:hidden}
+.prod .pic img,.gallery img{transition:transform .5s ease}
+@media (hover:hover){
+  .prod:hover{transform:translateY(-4px);box-shadow:0 14px 28px -12px rgba(60,30,10,.28)}
+  .prod:hover .pic img,.gallery figure:hover img{transform:scale(1.05)}
+}
+.gallery figure{cursor:zoom-in}
+.gallery figure:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* Video chưa có: giữ ảnh bìa */
+.video-frame.no-video .vf-progress{display:none}
+
+/* Nút "Phiếu đặt" nổi khi đã chọn bánh */
+.cart-pill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:46;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;background:var(--red);color:#fff;text-decoration:none;font-weight:500;font-size:15px;
+  padding:11px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(120,20,10,.35),0 0 0 3px var(--gold);transition:opacity .25s,transform .25s}
+.cart-pill b{font-size:17px}
+.cart-pill i{font-style:normal;font-weight:700;color:var(--gold);margin-left:6px}
+.cart-pill.hide{opacity:0;transform:translate(-50%,20px);pointer-events:none}
+.cart-pill[hidden]{display:none}
+
+/* Xem ảnh lớn */
+.lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;display:none;align-items:center;justify-content:center}
+.lightbox[open]{display:flex}
+.lightbox::backdrop{background:rgba(20,12,6,.88)}
+.lightbox figure{max-width:min(1000px,92vw);text-align:center}
+.lightbox img{max-height:80vh;width:auto;margin:0 auto;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.lightbox figcaption{color:#FFF6E2;margin-top:12px;font-family:var(--head);font-style:italic;font-size:18px}
+.lb-close,.lb-nav{position:fixed;border:0;cursor:pointer;color:#fff;background:rgba(255,255,255,.14);border-radius:50%;width:48px;height:48px;font:400 30px/1 var(--body)}
+.lb-close{top:16px;right:16px}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+.lb-next{right:12px;top:50%;transform:translateY(-50%)}
+@media (max-width:640px){ .lb-nav{top:auto;bottom:24px;transform:none} }
+@media (prefers-reduced-motion:reduce){ .prod,.prod .pic img,.gallery img{transition:none} }
+@media print{ .cart-pill,.lightbox,.countdown{display:none !important} }
+
+/* Thuộc tính hidden luôn thắng display */
+.hero-stats[hidden],.certs[hidden],.countdown[hidden],.hero-img video[hidden]{display:none !important}
+
+/* Đồng hồ giờ : phút : giây chạy theo thời gian thực */
+.countdown{flex-wrap:wrap}
+.cd-clock{display:flex;gap:6px;order:3;width:100%;padding-top:10px;border-top:1px dashed #F1C6C0}
+.cd-clock span{flex:1;display:flex;flex-direction:column;align-items:center;background:#fff;border:1px solid #F1C6C0;border-radius:10px;padding:6px 0;font-size:12px;color:var(--ink-2);line-height:1.2}
+.cd-clock b{font-family:var(--head);font-size:22px;color:var(--red);font-variant-numeric:tabular-nums}
+.countdown.bump .cd-num{animation:bump .6s ease}
+@keyframes bump{40%{transform:scale(1.12)}}
+@media (min-width:641px){ .cd-clock{order:0;width:auto;flex:1 1 220px;max-width:280px;border-top:0;padding-top:0;margin-left:auto} }
+
+/* Nhãn "Ảnh minh họa" trên ảnh combo lấy từ nguồn ngoài */
+.prod .pic .demo{position:absolute;right:8px;bottom:8px;background:rgba(43,29,20,.62);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+
+/* Dòng nối Quy trình sang Thưởng thức & bảo quản */
+.steps-next{margin-top:18px;text-align:center;color:var(--ink-2)}
+.steps-next a{color:var(--green);font-weight:600;white-space:nowrap}
+
+/* Tăng màu cho ảnh bánh cắt: nếp xanh tươi hơn, nhân đỗ vàng ấm hơn */
+.prod .pic img.tone{filter:saturate(1.22) contrast(1.07) brightness(1.04)}
+.prod .pic:has(img.tone)::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%,rgba(255,214,140,.14),rgba(255,214,140,0) 60%);mix-blend-mode:soft-light}
+.prod .pic .tag,.prod .pic .demo{z-index:1}
+
+/* Slogan nổi bật ngay dưới tên thương hiệu */
+.hero-slogan{position:relative;margin:2px 0 10px;padding:0 0 0 14px;font-family:var(--head);font-style:italic;font-weight:700;
+  font-size:clamp(22px,5.4vw,30px);line-height:1.25;color:var(--gold-ink)}
+.hero-slogan::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:4px;border-radius:4px;background:linear-gradient(var(--red),var(--gold-ink))}
+.hero-card .lead{margin-bottom:18px}
+
+/* Máy tính: gộp menu vào nút ☰ giống điện thoại, xổ xuống dạng bảng bên phải */
+@media (min-width:961px){
+  .menu-toggle{display:flex}
+  .topbar .btn{margin-left:auto}
+  nav.menu{position:absolute;top:100%;right:20px;width:270px;flex-direction:column;gap:0;background:var(--red-deep);font-size:16px;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;border-radius:0 0 var(--r) var(--r);box-shadow:0 12px 24px rgba(0,0,0,.18)}
+  nav.menu.open{max-height:520px}
+  nav.menu a{padding:12px 22px;border-top:1px solid rgba(255,249,238,.14)}
+  nav.menu a:hover{background:rgba(255,249,238,.08);text-decoration:none}
 }

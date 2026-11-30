@@ -14,22 +14,41 @@ const SHOP = {
   products: [
     { id:"nho", name:"Bánh chưng cỡ nhỏ", price:50000, tag:"Bán chạy",
       weight:"~0,6 kg", size:"12 × 12 cm", serves:"2–3 người",
-      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/IMG_8676.JPG" },
+      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", tone:true },
     { id:"vua", name:"Bánh chưng cỡ vừa", price:60000, tag:"",
       weight:"~0,9 kg", size:"15 × 15 cm", serves:"4–5 người",
-      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/IMG_8678.JPG" },
+      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", tone:true },
     { id:"to", name:"Bánh chưng đặc biệt", price:70000, tag:"Ngày Tết",
       weight:"~1,2 kg", size:"18 × 18 cm", serves:"6–8 người",
       desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG" },
-    { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"[điền giá]", tag:"Quà biếu", combo:true,
+    { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
-      desc:"Bánh đóng hộp chỉn chu, sẵn sàng mang đi biếu Tết.", img:"images/IMG_8679.JPG" },
-    { id:"combo10", name:"Combo biếu Tết 10 bánh", price:0, priceText:"[điền giá]", tag:"Quà biếu", combo:true,
+      desc:"Bánh đóng hộp chỉn chu, sẵn sàng mang đi biếu Tết.",
+      img:"images/combo-5-banh.png" },
+    { id:"combo10", name:"Combo biếu Tết 10 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"10 bánh", size:"Kèm hộp quà", serves:"Biếu đối tác, cơ quan",
-      desc:"Dành cho đơn biếu số lượng, đóng hộp đồng bộ.", img:"images/IMG_8673.JPG" }
+      desc:"Dành cho đơn biếu số lượng, đóng hộp đồng bộ.",
+      img:"images/combo-10-banh.png" }
   ],
   // Mẫu: { name:"Chị Lan", place:"TP Thái Nguyên", stars:5, text:"Bánh dẻo, thơm, nhân nhiều." },
-  reviews: []
+  reviews: [],
+
+  // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy và đồng hồ đếm ngược đầu trang)
+  tetDate:  "2027-02-06",   // mùng 1 Tết Đinh Mùi
+  deadline: "Đặt trước 15 tháng Chạp để chắc chắn nhận trước 28 Tết",
+
+  // UY TÍN: CHỈ ĐIỀN SỐ LIỆU THẬT. Ô nào để trống ("") sẽ tự ẩn.
+  // Trang chỉ hiện tối đa 3 ô đầu tiên có số.
+  trust: [
+    { value:"",     label:"năm làm nghề" },            // ví dụ "25+"
+    { value:"",     label:"bánh bán Tết năm ngoái" },   // ví dụ "3.000+"
+    { value:"",     label:"sao đánh giá" },            // ví dụ "4,9★"
+    { value:"1960", label:"nghề làng Bờ Đậu có từ" },
+    { value:"10–12h", label:"luộc củi liên tục" },
+    { value:"100%", label:"gói tay, không khuôn" }
+  ],
+  // Chứng nhận thật (OCOP, an toàn thực phẩm...): { name:"OCOP 3 sao", img:"images/ocop.png" }
+  certs: []
 };
 /* ========================================================= */
 
@@ -61,12 +80,12 @@ const grid = $("productGrid"), qtyRows = $("qtyRows");
 SHOP.products.forEach(p => {
   grid.insertAdjacentHTML("beforeend", `
     <article class="prod">
-      <div class="pic"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy">${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${p.tag}</span>` : ""}</div>
+      <div class="pic"><img${p.tone ? ` class="tone"` : ""} src="${p.img}" alt="${esc(p.name)}" loading="lazy"${p.demo ? ` data-fallback="images/IMG_8679.JPG"` : ""}>${p.demo ? `<span class="demo">Ảnh minh họa</span>` : ""}${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${p.tag}</span>` : ""}</div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
         <div class="specs"><span>⚖ ${p.weight}</span><span>▢ ${p.size}</span><span>👥 ${p.serves}</span></div>
         <p>${esc(p.desc)}</p>
-        <div class="price"><b class="${p.price ? "" : "ph"}">${priceLabel(p)}</b><button class="btn btn-red" type="button" data-add="${p.id}">Thêm</button></div>
+        <div class="price"><b class="${p.price ? "" : "ph"}">${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="Hỏi giá qua Zalo">Zalo</a><a class="ask-call" href="${telHref}" aria-label="Gọi hỏi giá ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">Thêm</button></div>
       </div>
     </article>`);
   qtyRows.insertAdjacentHTML("beforeend", `
@@ -93,6 +112,14 @@ function calc(){
   el.textContent = !count ? "Chọn số lượng"
     : total ? fmt(total) + (quote ? " + combo báo giá sau" : "")
     : "Cơ sở báo giá combo";
+  // Nút "Phiếu đặt" nổi: hiện khi khách đã chọn bánh
+  const pill = $("cartPill");
+  if(pill){
+    pill.hidden = !count;
+    $("cartCount").textContent = count;
+    $("cartTotal").textContent = total ? " · " + fmt(total) : "";
+    try{ syncFloat(); }catch(_){} // lúc trang mới tải, phần nút nổi chưa sẵn sàng
+  }
 }
 qtyRows.addEventListener("click", e => {
   const b = e.target.closest("[data-step]"); if(!b) return;
@@ -165,7 +192,10 @@ if(SHOP.reviews.length){
 // Menu thu gọn
 const menuBtn = $("menuToggle"), menu = $("menu");
 menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", menu.classList.toggle("open")));
-menu.addEventListener("click", e => { if(e.target.tagName === "A"){ menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+const closeMenu = () => { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); };
+menu.addEventListener("click", e => { if(e.target.tagName === "A") closeMenu(); });
+document.addEventListener("click", e => { if(menu.classList.contains("open") && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeMenu(); });
 
 // Hiệu ứng cuộn: chỉ dịch nhẹ, không làm ẩn nội dung
 const reveals = document.querySelectorAll(".reveal");
@@ -178,9 +208,9 @@ if("IntersectionObserver" in window){
 const fc = $("floatCall"); let idle;
 const inView = id => { const r = $(id).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
 const blocked = () => inView("dat-hang") || inView("footer");
-function syncFloat(){ fc.classList.toggle("hide", blocked()); }
+function syncFloat(){ const b = blocked(); fc.classList.toggle("hide", b); const pill = $("cartPill"); if(pill) pill.classList.toggle("hide", b); }
 addEventListener("scroll", () => {
-  fc.classList.add("hide"); clearTimeout(idle);
+  fc.classList.add("hide"); $("cartPill").classList.add("hide"); clearTimeout(idle);
   idle = setTimeout(syncFloat, 700);
 }, {passive:true});
 syncFloat();
@@ -190,7 +220,8 @@ syncFloat();
   const v = $("wrapVideo"); if(!v) return;
   const frame = $("videoFrame"), play = $("vfPlay"), snd = $("vfSound"), bar = $("vfBar"), steps = document.querySelectorAll(".vf-steps li");
   let failed = false;
-  const markFail = () => { failed = true; $("vfMissing").hidden = false; play.hidden = true; snd.hidden = true; };
+  // Chưa có video thì giữ ảnh bìa, ẩn nút phát, không hiện thông báo kỹ thuật cho khách
+  const markFail = () => { failed = true; frame.classList.add("no-video"); play.hidden = true; snd.hidden = true; };
   const sources = v.querySelectorAll("source");
   if(sources.length) sources[sources.length - 1].addEventListener("error", markFail);
   v.addEventListener("error", markFail);
@@ -254,3 +285,71 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     requestAnimationFrame(tick);
   })();
 }
+
+// Ảnh dự phòng: thử lần lượt các tên file khác, cuối cùng hiện logo thay vì biểu tượng ảnh lỗi
+document.querySelectorAll("img[data-fallback]").forEach(img => {
+  const list = img.dataset.fallback.split(",").map(s => s.trim()).filter(Boolean);
+  const fail = () => {
+    const next = list.shift();
+    if(next){ img.src = next; return; }
+    img.removeEventListener("error", fail);
+    img.src = "logo.svg"; img.classList.add("img-missing");
+  };
+  img.addEventListener("error", fail);
+  if(img.complete && img.naturalWidth === 0 && img.currentSrc) fail();
+});
+
+// Đếm ngược Tết Đinh Mùi và hạn chót đặt bánh trên dải chữ chạy đầu trang
+(function(){
+  const tet = new Date(SHOP.tetDate + "T00:00:00+07:00");
+  document.querySelectorAll("#stripTrack .dl").forEach(s => s.textContent = SHOP.deadline);
+  if(tet - new Date() <= 0){
+    // Sau Tết: dải chữ quay về lời mời chung
+    document.querySelectorAll("#stripTrack > span").forEach(s => s.innerHTML = "🌸 Nhận đặt bánh chưng Mạnh Ninh quanh năm · <b>Đặt ngay →</b>");
+  }
+  // Nhân đôi dải chữ để chạy liền mạch trên màn hình rộng
+  const tr = $("stripTrack"); [...tr.children].forEach(c => tr.appendChild(c.cloneNode(true)));
+  if(tet - new Date() <= 0) return;
+
+  let timer;
+  function tick(){
+    const ms = tet - new Date();
+    if(ms <= 0){ clearInterval(timer); location.reload(); return; }
+    const d = Math.floor(ms / 86400000);
+    document.querySelectorAll("#stripTrack .sd").forEach(b => b.textContent = d);
+  }
+  tick(); timer = setInterval(tick, 60000);
+})();
+
+// Video nền đầu trang: chỉ hiện khi có file images/hero.mp4
+(function(){
+  const v = $("heroVideo"); if(!v) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)){ v.remove(); return; }
+  v.addEventListener("loadeddata", () => { v.hidden = false; $("heroMedia").classList.add("has-video"); v.play().catch(()=>{}); });
+  const src = v.querySelector("source"); if(src) src.addEventListener("error", () => v.remove());
+  v.load();
+})();
+
+// Bấm ảnh trong mục Hình ảnh để xem lớn, vuốt hoặc bấm mũi tên để chuyển ảnh
+(function(){
+  const lb = $("lightbox"); if(!lb || typeof lb.showModal !== "function") return;
+  const figs = [...document.querySelectorAll(".gallery figure")], img = $("lbImg"), cap = $("lbCap");
+  let cur = 0;
+  const show = i => { cur = (i + figs.length) % figs.length; const s = figs[cur].querySelector("img");
+    img.src = s.currentSrc || s.src; img.alt = s.alt; cap.textContent = figs[cur].querySelector("figcaption").textContent; };
+  figs.forEach((f, i) => { f.tabIndex = 0; f.setAttribute("role", "button");
+    const open = () => { show(i); lb.showModal(); document.documentElement.style.overflow = "hidden"; };
+    f.addEventListener("click", open);
+    f.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } });
+  });
+  lb.querySelector(".lb-prev").onclick = () => show(cur - 1);
+  lb.querySelector(".lb-next").onclick = () => show(cur + 1);
+  lb.querySelector(".lb-close").onclick = () => lb.close();
+  lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", e => { if(e.key === "ArrowLeft") show(cur - 1); if(e.key === "ArrowRight") show(cur + 1); });
+  lb.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+  let x0 = null;
+  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
