@@ -43,8 +43,18 @@ section{padding:52px 0}
 .link{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* ================== DẢI TRÊN CÙNG & THANH ĐẦU ================== */
-.strip{background:var(--green);color:var(--cream);text-align:center;font-size:15px;line-height:1.45;padding:8px 20px}
+.strip{display:block;overflow:hidden;background:var(--green);color:var(--cream);font-size:15px;line-height:1.45;padding:9px 0;text-decoration:none;white-space:nowrap}
+.strip:hover{background:var(--green-deep)}
+.strip-track{display:inline-flex;width:max-content;animation:marquee 22s linear infinite}
+.strip-track span{padding:0 28px}
 .strip b{color:var(--gold)}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .strip{text-align:center}
+  .strip-track{animation:none;width:auto}
+  .strip-track span:not(:first-child){display:none}
+}
 .topbar{position:sticky;top:0;z-index:50;background:var(--red);color:var(--cream);box-shadow:0 2px 10px rgba(60,20,10,.2)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;position:relative}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
@@ -128,7 +138,9 @@ nav.menu a:hover{text-decoration:underline;text-decoration-color:var(--gold);tex
 .timeline p{color:var(--ink-2)}
 .owner-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px;margin-top:48px;padding-top:40px;border-top:1px solid var(--line);align-items:start}
 .owner-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 20%;border-radius:var(--r)}
-.owner-photo figcaption{text-align:center;margin-top:10px;font-weight:700;color:var(--red)}
+.owner-photo figcaption{text-align:center;margin-top:12px;line-height:1.35}
+.owner-photo figcaption b{display:block;font-family:var(--head);font-size:21px;color:var(--red)}
+.owner-photo figcaption span{display:block;font-size:15px;color:var(--ink-2);margin-top:2px}
 .owner-text h3{font-size:clamp(22px,5vw,32px);color:var(--red);margin:4px 0 14px}
 .owner-text > p{margin-bottom:14px}
 .verse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:center;margin-top:18px;padding:20px;
@@ -142,6 +154,47 @@ nav.menu a:hover{text-decoration:underline;text-decoration-color:var(--gold);tex
 @keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-10px)}}
 .verse-art .fire{animation:flicker .9s ease-in-out infinite alternate;transform-origin:96px 180px}
 @keyframes flicker{from{transform:scaleY(.92)}to{transform:scaleY(1.06)}}
+
+/* ================== VIDEO GÓI BÁNH ================== */
+.video-sec{background:var(--green-deep);color:#FFF6E2;position:relative;overflow:hidden}
+.video-sec::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background:repeating-linear-gradient(-38deg,#fff 0 2px,transparent 2px 22px)}
+.video-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center}
+.video-frame{position:relative;justify-self:center;width:100%;max-width:400px;aspect-ratio:var(--ar,9/16);border-radius:var(--r);overflow:hidden;
+  background:#123011;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(242,207,107,.18),0 24px 48px -16px rgba(0,0,0,.55)}
+.video-frame.landscape{max-width:none}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.2) contrast(1.06) brightness(1.03)}
+.vf-vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%),
+             linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 70%,rgba(0,0,0,.55) 100%)}
+.vf-badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;
+  font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.vf-badge i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.vf-name{position:absolute;left:16px;bottom:22px;font-family:var(--head);font-style:italic;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.vf-name::before{content:"";display:block;width:36px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:6px}
+.vf-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(179,38,30,.92);box-shadow:0 0 0 8px rgba(242,207,107,.35);display:grid;place-items:center;transition:transform .2s,opacity .25s}
+.vf-play svg{width:34px;height:34px;fill:#fff;margin-left:4px}
+.vf-play:hover{transform:translate(-50%,-50%) scale(1.06)}
+.video-frame.playing .vf-play{opacity:0;pointer-events:none}
+.vf-sound{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:18px;
+  background:rgba(0,0,0,.45);color:#fff}
+.vf-progress{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18)}
+.vf-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#F7B9CB)}
+.vf-missing{position:absolute;left:12px;right:12px;bottom:56px;background:rgba(255,249,238,.92);color:var(--ink);font-size:15px;line-height:1.4;padding:10px 12px;border-radius:10px;text-align:center}
+.video-text .kicker{color:var(--gold)}
+.video-text h2{color:var(--gold);font-size:clamp(26px,6vw,40px);margin:4px 0 12px}
+.video-text > p{color:#FFF6E2;font-size:17px}
+.vf-steps{list-style:none;padding:0;margin-top:20px;display:grid;gap:8px;counter-reset:v}
+.vf-steps li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 12px;border-radius:var(--r);
+  background:rgba(255,255,255,.06);border:1px solid rgba(242,207,107,.2);transition:background .3s,border-color .3s}
+.vf-steps li::before{counter-increment:v;content:counter(v);grid-row:span 2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:transparent;border:2px solid var(--gold);color:var(--gold);font:700 16px var(--head);transition:.3s}
+.vf-steps b{color:#fff;font-size:17px}
+.vf-steps span{color:#E6DCC4;font-size:15px}
+.vf-steps li.on{background:rgba(242,207,107,.16);border-color:var(--gold)}
+.vf-steps li.on::before{background:var(--gold);color:var(--green-deep)}
 
 /* ================== QUY TRÌNH ================== */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none;padding:0;counter-reset:s}
@@ -275,6 +328,9 @@ footer p{margin-bottom:6px}
   .foot-brand{grid-column:1/-1}
 }
 @media (max-width:640px){
+  .video-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .video-frame{max-width:340px}
+  .vf-play{width:64px;height:64px}
   section{padding:48px 0}
   .brand b{font-size:17px}
   .brand img{width:42px;height:42px}
@@ -306,6 +362,7 @@ footer p{margin-bottom:6px}
 
 /* ================== IN ẤN ================== */
 @media print{
+  .vf-play,.vf-sound,.vf-progress,.vf-missing{display:none !important}
   .strip,.topbar,.float-call,.toast,.petals,.form-btns,.swipe-hint{display:none !important}
   .js .reveal{transform:none}
   .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}

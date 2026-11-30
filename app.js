@@ -11,16 +11,15 @@ const SHOP = {
   address:  "JQV5+PPH, Quốc lộ 3, Vô Tranh, Thái Nguyên",
   mapLink:  "https://maps.app.goo.gl/gj6NJbxrLBc27ouY8",
   shipping: "Giao tận nơi tại Thái Nguyên, gửi xe khách đi các tỉnh",
-  deadline: "[điền ngày]",          // <-- NGÀY CHỐT ĐƠN TẾT
   products: [
-    { id:"nho", name:"Bánh chưng cỡ nhỏ", price:40000, tag:"Bán chạy",
-      weight:"~0,5 kg", size:"12 × 12 cm", serves:"2–3 người",
+    { id:"nho", name:"Bánh chưng cỡ nhỏ", price:50000, tag:"Bán chạy",
+      weight:"~0,6 kg", size:"12 × 12 cm", serves:"2–3 người",
       desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/IMG_8676.JPG" },
-    { id:"vua", name:"Bánh chưng cỡ vừa", price:50000, tag:"",
-      weight:"~0,8 kg", size:"15 × 15 cm", serves:"4–5 người",
+    { id:"vua", name:"Bánh chưng cỡ vừa", price:60000, tag:"",
+      weight:"~0,9 kg", size:"15 × 15 cm", serves:"4–5 người",
       desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/IMG_8678.JPG" },
-    { id:"to", name:"Bánh chưng đặc biệt", price:60000, tag:"Ngày Tết",
-      weight:"~1 kg", size:"18 × 18 cm", serves:"6–8 người",
+    { id:"to", name:"Bánh chưng đặc biệt", price:70000, tag:"Ngày Tết",
+      weight:"~1,2 kg", size:"18 × 18 cm", serves:"6–8 người",
       desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG" },
     { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"[điền giá]", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
@@ -42,7 +41,6 @@ const telHref = "tel:" + SHOP.phone, zaloHref = "https://zalo.me/" + SHOP.zalo;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // Thông tin liên hệ
-$("deadline").textContent = SHOP.deadline;
 const minPrice = Math.min(...SHOP.products.filter(p => p.price).map(p => p.price));
 $("fromPrice").textContent = fmt(minPrice);
 const addrLink = '<a href="'+SHOP.mapLink+'" target="_blank" rel="noopener">📍 '+esc(SHOP.address)+'</a>';
@@ -186,6 +184,51 @@ addEventListener("scroll", () => {
   idle = setTimeout(syncFloat, 700);
 }, {passive:true});
 syncFloat();
+
+// Video gói bánh: tự phát không tiếng khi cuộn tới, chạm để bật tiếng / tạm dừng
+(function(){
+  const v = $("wrapVideo"); if(!v) return;
+  const frame = $("videoFrame"), play = $("vfPlay"), snd = $("vfSound"), bar = $("vfBar"), steps = document.querySelectorAll(".vf-steps li");
+  let failed = false;
+  const markFail = () => { failed = true; $("vfMissing").hidden = false; play.hidden = true; snd.hidden = true; };
+  const sources = v.querySelectorAll("source");
+  if(sources.length) sources[sources.length - 1].addEventListener("error", markFail);
+  v.addEventListener("error", markFail);
+  v.addEventListener("loadedmetadata", () => {
+    if(!v.videoWidth) return;
+    frame.style.setProperty("--ar", v.videoWidth + "/" + v.videoHeight);
+    frame.classList.toggle("landscape", v.videoWidth > v.videoHeight);
+  });
+  const sync = () => frame.classList.toggle("playing", !v.paused);
+  v.addEventListener("play", sync); v.addEventListener("pause", sync);
+  const toggle = () => { if(failed) return; v.paused ? v.play().catch(()=>{}) : v.pause(); };
+  play.addEventListener("click", toggle);
+  v.addEventListener("click", toggle);
+  snd.addEventListener("click", e => {
+    e.stopPropagation(); v.muted = !v.muted;
+    snd.textContent = v.muted ? "🔇" : "🔊"; snd.setAttribute("aria-label", v.muted ? "Bật tiếng" : "Tắt tiếng");
+    if(v.paused) v.play().catch(()=>{});
+  });
+  v.addEventListener("timeupdate", () => {
+    if(!v.duration) return;
+    const r = v.currentTime / v.duration; bar.style.width = (r * 100) + "%";
+    steps.forEach((li, i) => {
+      const next = steps[i + 1] ? parseFloat(steps[i + 1].dataset.t) : 1.01;
+      li.classList.toggle("on", r >= parseFloat(li.dataset.t) && r < next);
+    });
+  });
+  steps.forEach(li => li.addEventListener("click", () => {
+    if(failed || !v.duration) return;
+    v.currentTime = parseFloat(li.dataset.t) * v.duration; v.play().catch(()=>{});
+  }));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("IntersectionObserver" in window && !reduce){
+    new IntersectionObserver(es => es.forEach(e => {
+      if(failed) return;
+      if(e.isIntersecting) v.play().catch(()=>{}); else v.pause();
+    }), {threshold:.5}).observe(frame);
+  }
+})();
 
 // Hoa đào rơi: rất ít, nằm phía sau nội dung
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
