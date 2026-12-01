@@ -14,41 +14,29 @@ const SHOP = {
   products: [
     { id:"nho", name:"Bánh chưng cỡ nhỏ", price:50000, tag:"Bán chạy",
       weight:"~0,6 kg", size:"12 × 12 cm", serves:"2–3 người",
-      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", fb:"images/banh-nho-cat.PNG,images/banh-nho-cat.jpg,images/banh-nho-cat.JPG,images/banh-nho-cat.jpeg,images/7137db94.png,images/IMG_8678.JPG", tone:true },
+      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", fb:"images/7137db94.png,images/IMG_8678.JPG", tone:true },
     { id:"vua", name:"Bánh chưng cỡ vừa", price:60000, tag:"",
       weight:"~0,9 kg", size:"15 × 15 cm", serves:"4–5 người",
-      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", fb:"images/banh-vua-cat.PNG,images/banh-vua-cat.jpg,images/banh-vua-cat.JPG,images/banh-vua-cat.jpeg,images/62e4a1b5.png,images/IMG_8677.JPG", tone:true },
+      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", fb:"images/62e4a1b5.png,images/IMG_8677.JPG", tone:true },
     { id:"to", name:"Bánh chưng đặc biệt", price:70000, tag:"Ngày Tết",
       weight:"~1,2 kg", size:"18 × 18 cm", serves:"6–8 người",
       desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG" },
     { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
       desc:"Bánh đóng hộp chỉn chu, sẵn sàng mang đi biếu Tết.",
-      img:"images/combo-5-banh.png", fb:"images/combo-5-banh.PNG,images/combo-5-banh.jpg,images/combo-5-banh.JPG,images/combo-5-banh.jpeg,images/8a1dea8e.png,images/IMG_8679.JPG" },
+      img:"images/combo-5-banh.png", fb:"images/8a1dea8e.png,images/IMG_8679.JPG" },
     { id:"combo10", name:"Combo biếu Tết 10 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"10 bánh", size:"Kèm hộp quà", serves:"Biếu đối tác, cơ quan",
       desc:"Dành cho đơn biếu số lượng, đóng hộp đồng bộ.",
-      img:"images/combo-10-banh.png", fb:"images/combo-10-banh.PNG,images/combo-10-banh.jpg,images/combo-10-banh.JPG,images/combo-10-banh.jpeg,images/1b939686.png,images/IMG_8674.JPG" }
+      img:"images/combo-10-banh.png", fb:"images/1b939686.png,images/IMG_8674.JPG" }
   ],
   // Mẫu: { name:"Chị Lan", place:"TP Thái Nguyên", stars:5, text:"Bánh dẻo, thơm, nhân nhiều." },
   reviews: [],
 
-  // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy và đồng hồ đếm ngược đầu trang)
+  // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy đầu trang)
   tetDate:  "2027-02-06",   // mùng 1 Tết Đinh Mùi
-  deadline: "Đặt trước 15 tháng Chạp để chắc chắn nhận trước 28 Tết",
+  deadline: "Đặt trước 15 tháng Chạp (22/1/2027) để chắc chắn nhận trước 28 Tết",
 
-  // UY TÍN: CHỈ ĐIỀN SỐ LIỆU THẬT. Ô nào để trống ("") sẽ tự ẩn.
-  // Trang chỉ hiện tối đa 3 ô đầu tiên có số.
-  trust: [
-    { value:"",     label:"năm làm nghề" },            // ví dụ "25+"
-    { value:"",     label:"bánh bán Tết năm ngoái" },   // ví dụ "3.000+"
-    { value:"",     label:"sao đánh giá" },            // ví dụ "4,9★"
-    { value:"1960", label:"nghề làng Bờ Đậu có từ" },
-    { value:"10–12h", label:"luộc củi liên tục" },
-    { value:"100%", label:"gói tay, không khuôn" }
-  ],
-  // Chứng nhận thật (OCOP, an toàn thực phẩm...): { name:"OCOP 3 sao", img:"images/ocop.png" }
-  certs: []
 };
 /* ========================================================= */
 
@@ -83,7 +71,7 @@ SHOP.products.forEach(p => {
       <div class="pic"><img${p.tone ? ` class="tone"` : ""} src="${p.img}" alt="${esc(p.name)}" loading="lazy"${p.fb || p.demo ? ` data-fallback="${p.fb || "images/IMG_8679.JPG"}"` : ""}>${p.demo ? `<span class="demo">Ảnh minh họa</span>` : ""}${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${p.tag}</span>` : ""}</div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
-        <div class="specs"><span>⚖ ${p.weight}</span><span>▢ ${p.size}</span><span>👥 ${p.serves}</span></div>
+        <div class="specs"><span>${p.weight}</span><span>${p.size}</span><span>${p.serves}</span></div>
         <p>${esc(p.desc)}</p>
         <div class="price"><b class="${p.price ? "" : "ph"}">${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="Hỏi giá qua Zalo">Zalo</a><a class="ask-call" href="${telHref}" aria-label="Gọi hỏi giá ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">Thêm</button></div>
       </div>
@@ -139,9 +127,13 @@ const shipSel = $("fShip"), addrField = $("addrField");
 const isPickup = () => shipSel.value === "Đến lấy tại cơ sở";
 shipSel.addEventListener("change", () => { addrField.hidden = isPickup(); });
 
+// Không cho chọn ngày nhận đã qua
+$("fDate").min = new Date().toLocaleDateString("sv-SE");
+
 function buildOrder(){
   const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
   if(!name || !phone){ toast("Vui lòng nhập họ tên và số điện thoại"); (name ? $("fPhone") : $("fName")).focus(); return null; }
+  if(!/^(0|\+84)\d{9}$/.test(phone.replace(/[\s.]/g, ""))){ toast("Số điện thoại chưa đúng, vui lòng kiểm tra lại"); $("fPhone").focus(); return null; }
   const items = [...document.querySelectorAll("[data-q]")].filter(i => getQty(i) > 0)
     .map(i => "- " + SHOP.products.find(x => x.id === i.dataset.q).name + ": " + getQty(i));
   if(!items.length){ toast("Vui lòng chọn số lượng bánh"); return null; }
@@ -166,8 +158,10 @@ async function copyText(t){
 $("btnCopy").onclick = async () => { const t = buildOrder(); if(t) toast(await copyText(t) ? "Đã sao chép đơn hàng" : "Không sao chép được, hãy gửi qua Zalo"); };
 $("btnZalo").onclick = async () => {
   const t = buildOrder(); if(!t) return;
-  await copyText(t); toast("Đã sao chép đơn, dán vào Zalo để gửi");
-  setTimeout(() => window.open(zaloHref, "_blank"), 700);
+  const ok = await copyText(t);
+  toast(ok ? "Đã sao chép đơn, mở Zalo rồi dán vào ô chat" : "Mở Zalo, bạn gõ lại đơn giúp nhé");
+  // Safari chặn window.open sau await, nên chuyển trang thẳng sang Zalo
+  setTimeout(() => { location.href = zaloHref; }, 900);
 };
 $("btnSms").onclick = () => {
   const t = buildOrder(); if(!t) return;
@@ -321,14 +315,6 @@ document.querySelectorAll("img[data-fallback]").forEach(img => {
   tick(); timer = setInterval(tick, 60000);
 })();
 
-// Video nền đầu trang: chỉ hiện khi có file images/hero.mp4
-(function(){
-  const v = $("heroVideo"); if(!v) return;
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)){ v.remove(); return; }
-  v.addEventListener("loadeddata", () => { v.hidden = false; $("heroMedia").classList.add("has-video"); v.play().catch(()=>{}); });
-  const src = v.querySelector("source"); if(src) src.addEventListener("error", () => v.remove());
-  v.load();
-})();
 
 // Bấm ảnh trong mục Hình ảnh để xem lớn, vuốt hoặc bấm mũi tên để chuyển ảnh
 (function(){

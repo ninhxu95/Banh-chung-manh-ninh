@@ -491,3 +491,12 @@ footer p{margin-bottom:6px}
   nav.menu a{padding:12px 22px;border-top:1px solid rgba(255,249,238,.14)}
   nav.menu a:hover{background:rgba(255,249,238,.08);text-decoration:none}
 }
+
+/* Máy tính: ảnh đầu trang thấp lại để thấy ngay tên bánh và nút đặt; 3 bánh lẻ hàng trên, 2 combo dàn rộng hàng dưới */
+@media (min-width:961px){
+  .hero-img{height:clamp(300px,52vh,480px)}
+  .products{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .prod{grid-column:span 2}
+  .prod:nth-child(n+4){grid-column:span 3}
+  .prod:nth-child(n+4) .pic{aspect-ratio:16/9}
+}
