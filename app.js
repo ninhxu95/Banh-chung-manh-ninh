@@ -140,7 +140,7 @@ function buildOrder(){
   return [
     "ĐẶT BÁNH CHƯNG MẠNH NINH",
     "Họ tên: " + name, "SĐT: " + phone, ...items,
-    "Ngày nhận: " + ($("fDate").value || "chưa chọn"),
+    "Ngày nhận: " + ($("fDate").value ? $("fDate").value.split("-").reverse().join("/") : "chưa chọn"),
     "Hình thức: " + shipSel.value,
     isPickup() ? "" : "Địa chỉ: " + ($("fAddr").value.trim() || "chưa ghi"),
     $("fNote").value.trim() ? "Ghi chú: " + $("fNote").value.trim() : "",
