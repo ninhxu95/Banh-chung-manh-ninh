@@ -14,21 +14,21 @@ const SHOP = {
   products: [
     { id:"nho", name:"Bánh chưng cỡ nhỏ", price:50000, tag:"Bán chạy",
       weight:"~0,6 kg", size:"12 × 12 cm", serves:"2–3 người",
-      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", fb:"images/7137db94.png,images/IMG_8678.JPG", tone:true },
+      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", tone:true },
     { id:"vua", name:"Bánh chưng cỡ vừa", price:60000, tag:"",
       weight:"~0,9 kg", size:"15 × 15 cm", serves:"4–5 người",
-      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", fb:"images/62e4a1b5.png,images/IMG_8677.JPG", tone:true },
+      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", tone:true },
     { id:"to", name:"Bánh chưng đặc biệt", price:70000, tag:"Ngày Tết",
       weight:"~1,2 kg", size:"18 × 18 cm", serves:"6–8 người",
       desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG" },
     { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
       desc:"Bánh đóng hộp chỉn chu, sẵn sàng mang đi biếu Tết.",
-      img:"images/combo-5-banh.png", fb:"images/8a1dea8e.png,images/IMG_8679.JPG" },
+      img:"images/combo-5-banh.png" },
     { id:"combo10", name:"Combo biếu Tết 10 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"10 bánh", size:"Kèm hộp quà", serves:"Biếu đối tác, cơ quan",
       desc:"Dành cho đơn biếu số lượng, đóng hộp đồng bộ.",
-      img:"images/combo-10-banh.png", fb:"images/1b939686.png,images/IMG_8674.JPG" }
+      img:"images/combo-10-banh.png" }
   ],
   // Mẫu: { name:"Chị Lan", place:"TP Thái Nguyên", stars:5, text:"Bánh dẻo, thơm, nhân nhiều." },
   reviews: [],
@@ -59,8 +59,6 @@ $("mapLink").href = SHOP.mapLink;
 $("footPhone").innerHTML = '<a href="'+telHref+'">☎ '+SHOP.phoneText+'</a>';
 $("footAddr").innerHTML = addrLink;
 $("floatPhone").href = telHref; $("floatZalo").href = zaloHref;
-document.querySelectorAll("[data-zalo]").forEach(a => a.href = zaloHref);
-document.querySelectorAll("[data-map]").forEach(a => a.href = SHOP.mapLink);
 $("yr").textContent = new Date().getFullYear();
 
 // Sản phẩm và ô số lượng
@@ -68,7 +66,7 @@ const grid = $("productGrid"), qtyRows = $("qtyRows");
 SHOP.products.forEach(p => {
   grid.insertAdjacentHTML("beforeend", `
     <article class="prod">
-      <div class="pic"><img${p.tone ? ` class="tone"` : ""} src="${p.img}" alt="${esc(p.name)}" loading="lazy"${p.fb || p.demo ? ` data-fallback="${p.fb || "images/IMG_8679.JPG"}"` : ""}>${p.demo ? `<span class="demo">Ảnh minh họa</span>` : ""}${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${p.tag}</span>` : ""}</div>
+      <div class="pic"><img${p.tone ? ` class="tone"` : ""} src="${p.img}" alt="${esc(p.name)}" loading="lazy">${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${p.tag}</span>` : ""}</div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
         <div class="specs"><span>${p.weight}</span><span>${p.size}</span><span>${p.serves}</span></div>
@@ -279,19 +277,6 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     requestAnimationFrame(tick);
   })();
 }
-
-// Ảnh dự phòng: thử lần lượt các tên file khác, cuối cùng hiện logo thay vì biểu tượng ảnh lỗi
-document.querySelectorAll("img[data-fallback]").forEach(img => {
-  const list = img.dataset.fallback.split(",").map(s => s.trim()).filter(Boolean);
-  const fail = () => {
-    const next = list.shift();
-    if(next){ img.src = next; return; }
-    img.removeEventListener("error", fail);
-    img.src = "logo.svg"; img.classList.add("img-missing");
-  };
-  img.addEventListener("error", fail);
-  if(img.complete && img.naturalWidth === 0 && img.currentSrc) fail();
-});
 
 // Đếm ngược Tết Đinh Mùi và hạn chót đặt bánh trên dải chữ chạy đầu trang
 (function(){

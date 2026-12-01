@@ -369,10 +369,7 @@ footer p{margin-bottom:6px}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
-/* Ảnh chủ cơ sở chưa tải được: hiện logo trên nền kem */
-img.img-missing{object-fit:contain;padding:18%;background:var(--cream-2);border:1px dashed var(--line)}
-
-/* ================== BỔ SUNG: LÀM NỔI BẬT SẢN PHẨM ================== */
+/* ================== LÀM NỔI BẬT SẢN PHẨM ================== */
 /* Phần đầu: viền Tết đỏ vàng, ảnh có lớp nắng ấm */
 .hero-img{position:relative}
 .hero-img::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -443,30 +440,30 @@ img.img-missing{object-fit:contain;padding:18%;background:var(--cream-2);border:
 .hero-card .lead{margin-bottom:18px}
 
 
-/* Máy tính: ảnh đầu trang thấp lại để thấy ngay tên bánh và nút đặt; 3 bánh lẻ hàng trên, 2 combo dàn rộng hàng dưới */
+/* Tiêu đề "Năm điều…": chia đều 2 dòng trên điện thoại */
+.h-balance{text-wrap:balance}
+.card p b{color:var(--c);font-weight:700}
+.vf-badge i,.map-card .pin{animation:none}
+@media (min-width:641px) and (max-width:960px){ .tip:last-child:nth-child(odd){grid-column:1/-1} }
+
+/* ================== MÁY TÍNH ================== */
 @media (min-width:961px){
+  section{padding:80px 0}
+  .sec-head{margin-bottom:40px}
+  /* Menu hiện sẵn 5 mục chính; mục phụ chỉ có trong menu ☰ trên điện thoại */
+  nav.menu{margin-left:auto;gap:22px}
+  .m-only{display:none}
+  /* Ảnh đầu trang thấp lại để thấy ngay tên bánh và nút đặt */
   .hero-img{height:clamp(300px,52vh,480px)}
+  .h-balance{white-space:nowrap}
+  /* 3 bánh lẻ hàng trên, 2 combo dàn rộng hàng dưới */
   .products{grid-template-columns:repeat(6,minmax(0,1fr))}
   .prod{grid-column:span 2}
   .prod:nth-child(n+4){grid-column:span 3}
   .prod:nth-child(n+4) .pic{aspect-ratio:16/9}
-}
-
-/* Máy tính: khoảng trắng rộng hơn, mục Hình ảnh kiểu 1 ảnh lớn + 5 ảnh nhỏ, bớt chuyển động lặp */
-@media (min-width:961px){ section{padding:80px 0} .sec-head{margin-bottom:40px} }
-@media (min-width:1000px){ .gallery figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto} }
-.vf-badge i,.map-card .pin{animation:none}
-
-/* Máy tính: menu hiện sẵn 5 mục chính; các mục phụ chỉ có trong menu ☰ trên điện thoại */
-@media (min-width:961px){
-  nav.menu{margin-left:auto;gap:22px}
-  .m-only{display:none}
-}
-
-/* Thưởng thức & bảo quản: 5 thẻ, hàng trên 3 thẻ, hàng dưới 2 thẻ dàn rộng */
-@media (min-width:961px){
+  /* Thưởng thức & bảo quản: 3 thẻ hàng trên, 2 thẻ hàng dưới */
   .tips{grid-template-columns:repeat(6,minmax(0,1fr))}
   .tip{grid-column:span 2}
   .tip:nth-child(n+4){grid-column:span 3}
 }
-@media (min-width:641px) and (max-width:960px){ .tip:last-child:nth-child(odd){grid-column:1/-1} }
+@media (min-width:1000px){ .gallery figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto} }
