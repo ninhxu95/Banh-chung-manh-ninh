@@ -23,10 +23,10 @@ const SHOP = {
       desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", tone:true,
       en:{ name:"Medium bánh chưng", weight:"~0.9 kg", serves:"Serves 4–5",
            desc:"The classic size for family feasts, memorial days and Tết." } },
-    { id:"to", name:"Bánh chưng đặc biệt", price:70000, tag:"Ngày Tết",
+    { id:"to", name:"Bánh chưng cỡ lớn (đặc biệt)", price:70000, tag:"Ngày Tết",
       weight:"~1,2 kg", size:"18 × 18 cm", serves:"6–8 người",
       desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG",
-      en:{ name:"Large bánh chưng", tag:"For Tết", weight:"~1.2 kg", serves:"Serves 6–8",
+      en:{ name:"Large (special) bánh chưng", tag:"For Tết", weight:"~1.2 kg", serves:"Serves 6–8",
            desc:"Generously filled and carefully wrapped, made for the Tết table or as a gift." } },
     { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
@@ -90,13 +90,17 @@ const T = EN ? {
 document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
 const fmt = n => EN ? n.toLocaleString("en-US") + " VND" : n.toLocaleString("vi-VN") + "đ";
+// Bản tiếng Anh: kèm giá USD gần đúng theo tỷ giá trong ngày (khách vẫn trả bằng VND)
+let usdRate = 0;
+const usd = n => usdRate ? "≈ US$" + (n / usdRate).toFixed(2) : "";
+const priceHTML = n => fmt(n) + (usdRate ? ` <small class="usd">${usd(n)}</small>` : "");
 const priceLabel = p => p.price ? fmt(p.price) : (p.priceText || T.contact);
 const telHref = "tel:" + SHOP.phone, zaloHref = "https://zalo.me/" + SHOP.zalo;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // Thông tin liên hệ
 const minPrice = Math.min(...SHOP.products.filter(p => p.price).map(p => p.price));
-$("fromPrice").textContent = fmt(minPrice);
+$("fromPrice").textContent = fmt(minPrice); $("fromPrice").dataset.vnd = minPrice;
 const addrLink = '<a href="'+SHOP.mapLink+'" target="_blank" rel="noopener">📍 '+esc(SHOP.address)+'</a>';
 $("cPhone").textContent = SHOP.phoneText; $("cPhone").href = telHref;
 $("cZalo").textContent = SHOP.phoneText;  $("cZalo").href = zaloHref;
@@ -118,12 +122,12 @@ SHOP.products.forEach(p => {
         <h3>${esc(p.name)}</h3>
         <div class="specs"><span>${p.weight}</span><span>${p.size}</span><span>${p.serves}</span></div>
         <p>${esc(p.desc)}</p>
-        <div class="price"><b class="${p.price ? "" : "ph"}">${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="${T.askZalo}">Zalo</a><a class="ask-call" href="${telHref}" aria-label="${T.askCall} ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">${T.add}</button></div>
+        <div class="price"><b${p.price ? ` data-vnd="${p.price}"` : ` class="ph"`}>${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="${T.askZalo}">Zalo</a><a class="ask-call" href="${telHref}" aria-label="${T.askCall} ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">${T.add}</button></div>
       </div>
     </article>`);
   qtyRows.insertAdjacentHTML("beforeend", `
     <div class="qty">
-      <div class="qn"><b>${esc(p.name)}</b><small>${priceLabel(p)}</small></div>
+      <div class="qn"><b>${esc(p.name)}</b><small${p.price ? ` data-vnd="${p.price}"` : ""}>${priceLabel(p)}</small></div>
       <div class="stepper">
         <button type="button" data-step="-1" data-id="${p.id}" aria-label="${T.less} ${esc(p.name)}">−</button>
         <input type="number" inputmode="numeric" min="0" value="0" data-q="${p.id}" aria-label="${T.qty} ${esc(p.name)}">
@@ -148,7 +152,7 @@ function calc(){
   const el = $("totalPrice");
   el.classList.toggle("muted", !count || (!total && quote));
   el.textContent = !count ? T.pickQty
-    : total ? fmt(total) + (quote ? T.quoteLater : "")
+    : total ? fmt(total) + (usdRate ? " (" + usd(total) + ")" : "") + (quote ? T.quoteLater : "")
     : T.quoteOnly;
   // Nút "Phiếu đặt" nổi: hiện khi khách đã chọn bánh
   pill.hidden = !count;
@@ -165,6 +169,28 @@ qtyRows.addEventListener("input", calc);
 // Khách gõ số âm / số lẻ: trả ô về số nguyên hợp lệ khi rời ô
 qtyRows.addEventListener("change", e => { if(e.target.matches("[data-q]")){ e.target.value = getQty(e.target); calc(); } });
 calc();
+
+// Tỷ giá USD/VND (chỉ trang tiếng Anh): lấy mới mỗi 12 giờ, lưu tạm trong trình duyệt.
+// Không lấy được tỷ giá thì chỉ hiện giá VND như bình thường.
+if(EN){
+  const KEY = "mn-usd-vnd", now = Date.now(), day = d => new Date(d).toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
+  let cache = null; try{ cache = JSON.parse(localStorage.getItem(KEY)); }catch(_){}
+  const use = x => {
+    if(!x || !(x.r > 1000 && x.r < 1000000)) return false;
+    usdRate = x.r;
+    document.querySelectorAll("[data-vnd]").forEach(el => el.innerHTML = priceHTML(+el.dataset.vnd));
+    calc();
+    const n = $("usdNote");
+    if(n){ n.textContent = "US$ prices are approximate, at 1 USD ≈ " + Math.round(x.r).toLocaleString("en-US") + " VND (rate of " + day(x.d) + "). You pay in VND."; n.hidden = false; }
+    return true;
+  };
+  const get = (url, pick) => fetch(url).then(r => r.ok ? r.json() : Promise.reject()).then(pick);
+  if(cache && now - cache.t < 12 * 3600e3) use(cache);
+  else get("https://open.er-api.com/v6/latest/USD", j => ({r:j.rates.VND, d:j.time_last_update_unix * 1000}))
+    .catch(() => get("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json", j => ({r:j.usd.vnd, d:j.date})))
+    .then(x => { if(use(x)) try{ localStorage.setItem(KEY, JSON.stringify({...x, t:now})); }catch(_){} })
+    .catch(() => { if(cache && now - cache.t < 7 * 86400e3) use(cache); });
+}
 
 grid.addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if(!b) return;

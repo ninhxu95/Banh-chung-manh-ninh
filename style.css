@@ -510,3 +510,6 @@ nav.menu{min-width:0}
 /* Nút "Phiếu đặt" không tràn màn hình hẹp */
 .cart-pill{max-width:calc(100% - 24px)}
 @media (max-width:400px){ .cart-pill{font-size:14px;padding:10px 14px} .cart-pill i{display:none} }
+/* Bản tiếng Anh: giá USD gần đúng, chữ nhỏ dưới giá VND */
+.usd{display:block;font:500 13px/1.3 var(--body);color:var(--ink-2);white-space:nowrap}
+.qn .usd,.from .usd{display:inline;margin-left:4px}
