@@ -17,9 +17,13 @@
 <meta property="og:image:alt" content="Miếng bánh chưng Mạnh Ninh cắt lộ nhân: nếp xanh, đỗ vàng, thịt ba chỉ">
 <meta property="og:site_name" content="Bánh chưng Mạnh Ninh">
 <meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:image" content="https://banh-chung-manh-ninh.pages.dev/images/IMG_8676.JPG">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://banh-chung-manh-ninh.pages.dev/">
+<link rel="alternate" hreflang="vi" href="https://banh-chung-manh-ninh.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://banh-chung-manh-ninh.pages.dev/en.html">
+<link rel="alternate" hreflang="x-default" href="https://banh-chung-manh-ninh.pages.dev/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +72,19 @@
       <a href="#thuong-thuc">Bảo quản</a>
       <a href="#dat-hang" class="m-only">Đặt hàng</a>
       <a href="#hoi-dap">Hỏi đáp</a>
+      <a class="menu-lang" href="en.html" hreflang="en" lang="en">🌐 English</a>
     </nav>
+    <div class="lang">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Ngôn ngữ / Language: Tiếng Việt">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>
+        <span class="lang-label">Ngôn ngữ / Language</span><b class="lang-cur">VI</b>
+        <svg class="lang-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <a href="./" hreflang="vi" lang="vi" aria-current="page"><b>VI</b>Tiếng Việt</a>
+        <a href="en.html" hreflang="en" lang="en"><b>EN</b>English</a>
+      </div>
+    </div>
     <a class="btn btn-gold" href="#dat-hang">Đặt bánh Tết</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -257,7 +273,7 @@
 <!-- ============ QUY TRÌNH ============ -->
 <section id="quy-trinh" class="alt">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="kicker">Quy trình</span><h2>Một ngày làm bánh ở Mạnh Ninh</h2></div>
+    <div class="sec-head reveal"><span class="kicker">Quy trình</span><h2 class="fit-line">Một ngày làm bánh ở Mạnh Ninh</h2></div>
     <ol class="steps">
       <li class="step reveal"><h3>Vo nếp, rửa lá</h3><p>Vo sạch nếp cái hoa vàng, để ráo. Lá dong rửa sạch, tráng lại nước sạch rồi dựng cho ráo.</p></li>
       <li class="step reveal"><h3>Sơ chế nhân</h3><p>Đồ chín đỗ xanh, thái thịt miếng to, ướp tiêu.</p></li>
@@ -311,7 +327,7 @@
       <div class="row2">
         <div class="field"><label for="fDate">Ngày muốn nhận</label><input id="fDate" type="date"></div>
         <div class="field"><label for="fShip">Hình thức nhận</label>
-          <select id="fShip"><option>Giao tận nơi</option><option>Gửi xe khách / chuyển phát</option><option>Đến lấy tại cơ sở</option></select></div>
+          <select id="fShip"><option>Giao tận nơi</option><option>Gửi xe khách / chuyển phát</option><option data-pickup>Đến lấy tại cơ sở</option></select></div>
       </div>
       <div class="field" id="addrField"><label for="fAddr">Địa chỉ nhận</label><input id="fAddr" autocomplete="street-address" placeholder="Số nhà, xã/phường, tỉnh"></div>
       <div class="field"><label for="fNote">Ghi chú</label><textarea id="fNote" rows="2" placeholder="Ví dụ: bánh biếu, cần đóng hộp quà..."></textarea></div>

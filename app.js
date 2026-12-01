@@ -3,6 +3,7 @@
    - price: giá mỗi sản phẩm (đồng). Để 0 thì hiện priceText.
    - weight / size / serves: trọng lượng, kích thước, số người ăn.
    - reviews: dán phản hồi thật của khách theo mẫu bên dưới.
+   - en: chữ hiển thị trên trang tiếng Anh (en.html). Sửa tiếng Việt thì sửa luôn phần en cho khớp.
    ========================================================= */
 const SHOP = {
   phone:    "0362245708",
@@ -14,21 +15,33 @@ const SHOP = {
   products: [
     { id:"nho", name:"Bánh chưng cỡ nhỏ", price:50000, tag:"Bán chạy",
       weight:"~0,6 kg", size:"12 × 12 cm", serves:"2–3 người",
-      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", tone:true },
+      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", tone:true,
+      en:{ name:"Small bánh chưng", tag:"Best seller", weight:"~0.6 kg", serves:"Serves 2–3",
+           desc:"Just right for breakfast, a family meal or to take on the road." } },
     { id:"vua", name:"Bánh chưng cỡ vừa", price:60000, tag:"",
       weight:"~0,9 kg", size:"15 × 15 cm", serves:"4–5 người",
-      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", tone:true },
+      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", tone:true,
+      en:{ name:"Medium bánh chưng", weight:"~0.9 kg", serves:"Serves 4–5",
+           desc:"The classic size for family feasts, memorial days and Tết." } },
     { id:"to", name:"Bánh chưng đặc biệt", price:70000, tag:"Ngày Tết",
       weight:"~1,2 kg", size:"18 × 18 cm", serves:"6–8 người",
-      desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG" },
+      desc:"Nhân đầy đặn, gói kỹ, hợp bày mâm Tết và làm quà biếu.", img:"images/IMG_8674.JPG",
+      en:{ name:"Large bánh chưng", tag:"For Tết", weight:"~1.2 kg", serves:"Serves 6–8",
+           desc:"Generously filled and carefully wrapped, made for the Tết table or as a gift." } },
     { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
       desc:"Bánh đóng hộp chỉn chu, sẵn sàng mang đi biếu Tết.",
-      img:"images/combo-5-banh.png" },
+      img:"images/combo-5-banh.png",
+      en:{ name:"Tết gift set · 5 cakes", priceText:"Contact for a quote", tag:"Gift", weight:"5 cakes",
+           size:"Gift box included", serves:"A gift for one family",
+           desc:"Neatly boxed and ready to give as a Tết present." } },
     { id:"combo10", name:"Combo biếu Tết 10 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"10 bánh", size:"Kèm hộp quà", serves:"Biếu đối tác, cơ quan",
       desc:"Dành cho đơn biếu số lượng, đóng hộp đồng bộ.",
-      img:"images/combo-10-banh.png" }
+      img:"images/combo-10-banh.png",
+      en:{ name:"Tết gift set · 10 cakes", priceText:"Contact for a quote", tag:"Gift", weight:"10 cakes",
+           size:"Gift box included", serves:"For partners and offices",
+           desc:"For larger gift orders, packed in matching boxes." } }
   ],
   // Mẫu: { name:"Chị Lan", place:"TP Thái Nguyên", stars:5, text:"Bánh dẻo, thơm, nhân nhiều." },
   reviews: [],
@@ -36,14 +49,48 @@ const SHOP = {
   // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy đầu trang)
   tetDate:  "2027-02-06",   // mùng 1 Tết Đinh Mùi
   deadline: "Đặt trước 15 tháng Chạp (22/1/2027) để chắc chắn nhận trước 28 Tết",
-
+  en:{ phone:"+84362245708", phoneText:"+84 362 245 708", address:"JQV5+PPH, Quốc lộ 3, Vô Tranh, Thái Nguyên, Vietnam",
+       shipping:"Home delivery in Thái Nguyên; coach or courier to other provinces",
+       deadline:"Order by 22 January 2027 (15th of the last lunar month) to receive your cakes before 4 February" }
 };
 /* ========================================================= */
 
+// Trang tiếng Anh dùng chung file này: lấy chữ trong "en" đè lên chữ tiếng Việt
+const EN = document.documentElement.lang === "en";
+if(EN){
+  SHOP.products = SHOP.products.map(p => ({...p, ...p.en, vi:p.name}));
+  Object.assign(SHOP, SHOP.en);
+}
+const T = EN ? {
+  contact:"Contact", quoteLater:" + gift sets quoted separately", quoteOnly:"Gift sets quoted by the shop", pickQty:"Choose quantities",
+  add:"Add", less:"Remove one", more:"Add one", qty:"Quantity", askZalo:"Ask for a price on Zalo", askCall:"Call for a price",
+  added:n => "Added 1 × " + n + " to your order", needName:"Please enter your name and phone number",
+  badPhone:"That phone number doesn't look right, please check it", needQty:"Please choose how many cakes you'd like",
+  copied:"Order copied", copyFail:"Couldn't copy, please send it via Zalo",
+  zaloOk:"Order copied. Zalo is opening, paste it into the chat", zaloFail:"Zalo is opening, please type your order there",
+  stars:n => n + " stars", soundOn:"Turn sound on", soundOff:"Turn sound off",
+  afterTet:"🌸 Mạnh Ninh bánh chưng, made to order all year round · <b>Order now →</b>",
+  reviewsEmpty:`<p>We're gathering words from customers who have tasted our cakes. Tried them already? We'd love to hear from you.</p>
+    <div class="btns"><a class="btn btn-green" href="ZALO" target="_blank" rel="noopener">Share your thoughts on Zalo</a>
+    <a class="btn btn-outline" href="MAP" target="_blank" rel="noopener">See reviews on Google Maps</a></div>`
+} : {
+  contact:"Liên hệ", quoteLater:" + combo báo giá sau", quoteOnly:"Cơ sở báo giá combo", pickQty:"Chọn số lượng",
+  add:"Thêm", less:"Bớt", more:"Thêm", qty:"Số lượng", askZalo:"Hỏi giá qua Zalo", askCall:"Gọi hỏi giá",
+  added:n => "Đã thêm 1 " + n + " vào phiếu đặt", needName:"Vui lòng nhập họ tên và số điện thoại",
+  badPhone:"Số điện thoại chưa đúng, vui lòng kiểm tra lại", needQty:"Vui lòng chọn số lượng bánh",
+  copied:"Đã sao chép đơn hàng", copyFail:"Không sao chép được, hãy gửi qua Zalo",
+  zaloOk:"Đã sao chép đơn, mở Zalo rồi dán vào ô chat", zaloFail:"Mở Zalo, bạn gõ lại đơn giúp nhé",
+  stars:n => n + " sao", soundOn:"Bật tiếng", soundOff:"Tắt tiếng",
+  afterTet:"🌸 Nhận đặt bánh chưng Mạnh Ninh quanh năm · <b>Đặt ngay →</b>",
+  reviewsEmpty:`<p>Mạnh Ninh đang tổng hợp cảm nhận của khách đã ăn bánh. Bạn đã từng thưởng thức? Gửi vài dòng cho chúng tôi nhé.</p>
+    <div class="btns"><a class="btn btn-green" href="ZALO" target="_blank" rel="noopener">Gửi cảm nhận qua Zalo</a>
+    <a class="btn btn-outline" href="MAP" target="_blank" rel="noopener">Xem đánh giá trên Google Maps</a></div>`
+};
+
 document.documentElement.classList.add("js");
 const $ = id => document.getElementById(id);
-const fmt = n => n.toLocaleString("vi-VN") + "đ";
-const priceLabel = p => p.price ? fmt(p.price) : (p.priceText || "Liên hệ");
+const fmt = n => EN ? n.toLocaleString("en-US") + " VND" : n.toLocaleString("vi-VN") + "đ";
+const priceLabel = p => p.price ? fmt(p.price) : (p.priceText || T.contact);
 const telHref = "tel:" + SHOP.phone, zaloHref = "https://zalo.me/" + SHOP.zalo;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -71,16 +118,16 @@ SHOP.products.forEach(p => {
         <h3>${esc(p.name)}</h3>
         <div class="specs"><span>${p.weight}</span><span>${p.size}</span><span>${p.serves}</span></div>
         <p>${esc(p.desc)}</p>
-        <div class="price"><b class="${p.price ? "" : "ph"}">${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="Hỏi giá qua Zalo">Zalo</a><a class="ask-call" href="${telHref}" aria-label="Gọi hỏi giá ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">Thêm</button></div>
+        <div class="price"><b class="${p.price ? "" : "ph"}">${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="${T.askZalo}">Zalo</a><a class="ask-call" href="${telHref}" aria-label="${T.askCall} ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">${T.add}</button></div>
       </div>
     </article>`);
   qtyRows.insertAdjacentHTML("beforeend", `
     <div class="qty">
       <div class="qn"><b>${esc(p.name)}</b><small>${priceLabel(p)}</small></div>
       <div class="stepper">
-        <button type="button" data-step="-1" data-id="${p.id}" aria-label="Bớt ${esc(p.name)}">−</button>
-        <input type="number" inputmode="numeric" min="0" value="0" data-q="${p.id}" aria-label="Số lượng ${esc(p.name)}">
-        <button type="button" data-step="1" data-id="${p.id}" aria-label="Thêm ${esc(p.name)}">+</button>
+        <button type="button" data-step="-1" data-id="${p.id}" aria-label="${T.less} ${esc(p.name)}">−</button>
+        <input type="number" inputmode="numeric" min="0" value="0" data-q="${p.id}" aria-label="${T.qty} ${esc(p.name)}">
+        <button type="button" data-step="1" data-id="${p.id}" aria-label="${T.more} ${esc(p.name)}">+</button>
       </div>
     </div>`);
 });
@@ -95,9 +142,9 @@ function calc(){
   });
   const el = $("totalPrice");
   el.classList.toggle("muted", !count || (!total && quote));
-  el.textContent = !count ? "Chọn số lượng"
-    : total ? fmt(total) + (quote ? " + combo báo giá sau" : "")
-    : "Cơ sở báo giá combo";
+  el.textContent = !count ? T.pickQty
+    : total ? fmt(total) + (quote ? T.quoteLater : "")
+    : T.quoteOnly;
   // Nút "Phiếu đặt" nổi: hiện khi khách đã chọn bánh
   const pill = $("cartPill");
   if(pill){
@@ -117,12 +164,12 @@ qtyRows.addEventListener("input", calc); calc();
 grid.addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if(!b) return;
   const i = qInput(b.dataset.add); i.value = getQty(i) + 1; calc();
-  toast("Đã thêm 1 " + SHOP.products.find(x => x.id === b.dataset.add).name + " vào phiếu đặt");
+  toast(T.added(SHOP.products.find(x => x.id === b.dataset.add).name));
 });
 
 // Đến lấy tại cơ sở thì ẩn ô địa chỉ
 const shipSel = $("fShip"), addrField = $("addrField");
-const isPickup = () => shipSel.value === "Đến lấy tại cơ sở";
+const isPickup = () => shipSel.selectedOptions[0].hasAttribute("data-pickup");
 shipSel.addEventListener("change", () => { addrField.hidden = isPickup(); });
 
 // Không cho chọn ngày nhận đã qua
@@ -130,19 +177,21 @@ $("fDate").min = new Date().toLocaleDateString("sv-SE");
 
 function buildOrder(){
   const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
-  if(!name || !phone){ toast("Vui lòng nhập họ tên và số điện thoại"); (name ? $("fPhone") : $("fName")).focus(); return null; }
-  if(!/^(0|\+84)\d{9}$/.test(phone.replace(/[\s.]/g, ""))){ toast("Số điện thoại chưa đúng, vui lòng kiểm tra lại"); $("fPhone").focus(); return null; }
+  if(!name || !phone){ toast(T.needName); (name ? $("fPhone") : $("fName")).focus(); return null; }
+  if(!(EN ? /^\+?\d{8,15}$/ : /^(0|\+84)\d{9}$/).test(phone.replace(/[\s.()-]/g, ""))){ toast(T.badPhone); $("fPhone").focus(); return null; }
+  // Đơn luôn có tiếng Việt cho cơ sở đọc; trang tiếng Anh ghi thêm nhãn tiếng Anh cho khách
+  const L = (vi, en) => EN ? vi + " / " + en + ": " : vi + ": ";
   const items = [...document.querySelectorAll("[data-q]")].filter(i => getQty(i) > 0)
-    .map(i => "- " + SHOP.products.find(x => x.id === i.dataset.q).name + ": " + getQty(i));
-  if(!items.length){ toast("Vui lòng chọn số lượng bánh"); return null; }
+    .map(i => { const p = SHOP.products.find(x => x.id === i.dataset.q); return "- " + (p.vi || p.name) + ": " + getQty(i); });
+  if(!items.length){ toast(T.needQty); return null; }
   return [
-    "ĐẶT BÁNH CHƯNG MẠNH NINH",
-    "Họ tên: " + name, "SĐT: " + phone, ...items,
-    "Ngày nhận: " + ($("fDate").value ? $("fDate").value.split("-").reverse().join("/") : "chưa chọn"),
-    "Hình thức: " + shipSel.value,
-    isPickup() ? "" : "Địa chỉ: " + ($("fAddr").value.trim() || "chưa ghi"),
-    $("fNote").value.trim() ? "Ghi chú: " + $("fNote").value.trim() : "",
-    "Tạm tính: " + $("totalPrice").textContent
+    "ĐẶT BÁNH CHƯNG MẠNH NINH" + (EN ? " (khách đặt từ trang tiếng Anh / English order)" : ""),
+    L("Họ tên", "Name") + name, L("SĐT", "Phone") + phone, ...items,
+    L("Ngày nhận", "Date") + ($("fDate").value ? $("fDate").value.split("-").reverse().join("/") : (EN ? "chưa chọn / not set" : "chưa chọn")),
+    L("Hình thức", "Delivery") + shipSel.value,
+    isPickup() ? "" : L("Địa chỉ", "Address") + ($("fAddr").value.trim() || (EN ? "chưa ghi / not given" : "chưa ghi")),
+    $("fNote").value.trim() ? L("Ghi chú", "Note") + $("fNote").value.trim() : "",
+    L("Tạm tính", "Subtotal") + $("totalPrice").textContent
   ].filter(Boolean).join("\n");
 }
 async function copyText(t){
@@ -153,11 +202,11 @@ async function copyText(t){
     ta.remove(); return ok;
   }
 }
-$("btnCopy").onclick = async () => { const t = buildOrder(); if(t) toast(await copyText(t) ? "Đã sao chép đơn hàng" : "Không sao chép được, hãy gửi qua Zalo"); };
+$("btnCopy").onclick = async () => { const t = buildOrder(); if(t) toast(await copyText(t) ? T.copied : T.copyFail); };
 $("btnZalo").onclick = async () => {
   const t = buildOrder(); if(!t) return;
   const ok = await copyText(t);
-  toast(ok ? "Đã sao chép đơn, mở Zalo rồi dán vào ô chat" : "Mở Zalo, bạn gõ lại đơn giúp nhé");
+  toast(ok ? T.zaloOk : T.zaloFail);
   // Safari chặn window.open sau await, nên chuyển trang thẳng sang Zalo
   setTimeout(() => { location.href = zaloHref; }, 900);
 };
@@ -173,13 +222,23 @@ function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.a
 const rv = $("reviewList");
 if(SHOP.reviews.length){
   SHOP.reviews.forEach(r => rv.insertAdjacentHTML("beforeend", `
-    <figure class="review"><div class="stars" aria-label="${r.stars||5} sao">${"★".repeat(r.stars||5)}</div>
+    <figure class="review"><div class="stars" aria-label="${T.stars(r.stars||5)}">${"★".repeat(r.stars||5)}</div>
     <p>“${esc(r.text)}”</p><b>${esc(r.name)}</b>${r.place ? `<small>${esc(r.place)}</small>` : ""}</figure>`));
 }else{
-  rv.innerHTML = `<div class="review-empty"><p>Mạnh Ninh đang tổng hợp cảm nhận của khách đã ăn bánh. Bạn đã từng thưởng thức? Gửi vài dòng cho chúng tôi nhé.</p>
-    <div class="btns"><a class="btn btn-green" href="${zaloHref}" target="_blank" rel="noopener">Gửi cảm nhận qua Zalo</a>
-    <a class="btn btn-outline" href="${SHOP.mapLink}" target="_blank" rel="noopener">Xem đánh giá trên Google Maps</a></div></div>`;
+  rv.innerHTML = `<div class="review-empty">${T.reviewsEmpty.replace("ZALO", zaloHref).replace("MAP", SHOP.mapLink)}</div>`;
 }
+
+// Chọn ngôn ngữ: mở/đóng bảng chọn, giữ nguyên mục đang xem khi chuyển trang
+(function(){
+  const btn = $("langBtn"), list = $("langMenu"); if(!btn) return;
+  const set = open => { list.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", e => { e.stopPropagation(); set(list.hidden); });
+  document.addEventListener("click", e => { if(!list.hidden && !list.contains(e.target)) set(false); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape") set(false); });
+  document.querySelectorAll("a[hreflang]").forEach(a => a.addEventListener("click", () => {
+    if(location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash;
+  }));
+})();
 
 // Menu thu gọn
 const menuBtn = $("menuToggle"), menu = $("menu");
@@ -229,7 +288,7 @@ syncFloat();
   v.addEventListener("click", toggle);
   snd.addEventListener("click", e => {
     e.stopPropagation(); v.muted = !v.muted;
-    snd.textContent = v.muted ? "🔇" : "🔊"; snd.setAttribute("aria-label", v.muted ? "Bật tiếng" : "Tắt tiếng");
+    snd.textContent = v.muted ? "🔇" : "🔊"; snd.setAttribute("aria-label", v.muted ? T.soundOn : T.soundOff);
     if(v.paused) v.play().catch(()=>{});
   });
   v.addEventListener("timeupdate", () => {
@@ -284,7 +343,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   document.querySelectorAll("#stripTrack .dl").forEach(s => s.textContent = SHOP.deadline);
   if(tet - new Date() <= 0){
     // Sau Tết: dải chữ quay về lời mời chung
-    document.querySelectorAll("#stripTrack > span").forEach(s => s.innerHTML = "🌸 Nhận đặt bánh chưng Mạnh Ninh quanh năm · <b>Đặt ngay →</b>");
+    document.querySelectorAll("#stripTrack > span").forEach(s => s.innerHTML = T.afterTet);
   }
   // Nhân đôi dải chữ để chạy liền mạch trên màn hình rộng
   const tr = $("stripTrack"); [...tr.children].forEach(c => tr.appendChild(c.cloneNode(true)));
