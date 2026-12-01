@@ -131,6 +131,11 @@ SHOP.products.forEach(p => {
       </div>
     </div>`);
 });
+// Nút nổi (Zalo/Gọi và "Phiếu đặt"): ẩn khi ở phần đặt hàng / chân trang
+const fc = $("floatCall"), pill = $("cartPill");
+const inView = id => { const r = $(id).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+function syncFloat(){ const b = inView("dat-hang") || inView("footer"); fc.classList.toggle("hide", b); pill.classList.toggle("hide", b); }
+
 const qInput = id => document.querySelector('[data-q="'+id+'"]');
 const getQty = i => Math.max(0, parseInt(i.value) || 0);
 
@@ -146,20 +151,20 @@ function calc(){
     : total ? fmt(total) + (quote ? T.quoteLater : "")
     : T.quoteOnly;
   // Nút "Phiếu đặt" nổi: hiện khi khách đã chọn bánh
-  const pill = $("cartPill");
-  if(pill){
-    pill.hidden = !count;
-    $("cartCount").textContent = count;
-    $("cartTotal").textContent = total ? " · " + fmt(total) : "";
-    try{ syncFloat(); }catch(_){} // lúc trang mới tải, phần nút nổi chưa sẵn sàng
-  }
+  pill.hidden = !count;
+  $("cartCount").textContent = count;
+  $("cartTotal").textContent = total ? " · " + fmt(total) : "";
+  syncFloat();
 }
 qtyRows.addEventListener("click", e => {
   const b = e.target.closest("[data-step]"); if(!b) return;
   const i = qInput(b.dataset.id);
   i.value = Math.max(0, getQty(i) + parseInt(b.dataset.step)); calc();
 });
-qtyRows.addEventListener("input", calc); calc();
+qtyRows.addEventListener("input", calc);
+// Khách gõ số âm / số lẻ: trả ô về số nguyên hợp lệ khi rời ô
+qtyRows.addEventListener("change", e => { if(e.target.matches("[data-q]")){ e.target.value = getQty(e.target); calc(); } });
+calc();
 
 grid.addEventListener("click", e => {
   const b = e.target.closest("[data-add]"); if(!b) return;
@@ -170,7 +175,9 @@ grid.addEventListener("click", e => {
 // Đến lấy tại cơ sở thì ẩn ô địa chỉ
 const shipSel = $("fShip"), addrField = $("addrField");
 const isPickup = () => shipSel.selectedOptions[0].hasAttribute("data-pickup");
-shipSel.addEventListener("change", () => { addrField.hidden = isPickup(); });
+const syncAddr = () => { addrField.hidden = isPickup(); };
+shipSel.addEventListener("change", syncAddr);
+syncAddr(); // trình duyệt có thể nhớ lựa chọn cũ khi tải lại trang
 
 // Không cho chọn ngày nhận đã qua
 $("fDate").min = new Date().toLocaleDateString("sv-SE");
@@ -207,8 +214,8 @@ $("btnZalo").onclick = async () => {
   const t = buildOrder(); if(!t) return;
   const ok = await copyText(t);
   toast(ok ? T.zaloOk : T.zaloFail);
-  // Safari chặn window.open sau await, nên chuyển trang thẳng sang Zalo
-  setTimeout(() => { location.href = zaloHref; }, 900);
+  // Mở Zalo ở tab mới để khách không mất phiếu đặt; trình duyệt chặn popup (Safari) thì chuyển trang
+  setTimeout(() => { const w = window.open(zaloHref, "_blank"); if(w) w.opener = null; else location.href = zaloHref; }, 900);
 };
 $("btnSms").onclick = () => {
   const t = buildOrder(); if(!t) return;
@@ -255,16 +262,12 @@ if("IntersectionObserver" in window){
   reveals.forEach(el => io.observe(el));
 }else reveals.forEach(el => el.classList.add("in"));
 
-// Nút nổi: ẩn khi đang cuộn và khi ở phần đặt hàng / chân trang
-const fc = $("floatCall"); let idle;
-const inView = id => { const r = $(id).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-const blocked = () => inView("dat-hang") || inView("footer");
-function syncFloat(){ const b = blocked(); fc.classList.toggle("hide", b); const pill = $("cartPill"); if(pill) pill.classList.toggle("hide", b); }
+// Nút nổi: ẩn tạm khi đang cuộn, cuộn xong thì hiện lại
+let idle;
 addEventListener("scroll", () => {
-  fc.classList.add("hide"); $("cartPill").classList.add("hide"); clearTimeout(idle);
+  fc.classList.add("hide"); pill.classList.add("hide"); clearTimeout(idle);
   idle = setTimeout(syncFloat, 700);
 }, {passive:true});
-syncFloat();
 
 // Video gói bánh: tự phát không tiếng khi cuộn tới, chạm để bật tiếng / tạm dừng
 (function(){
@@ -345,8 +348,10 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
     // Sau Tết: dải chữ quay về lời mời chung
     document.querySelectorAll("#stripTrack > span").forEach(s => s.innerHTML = T.afterTet);
   }
-  // Nhân đôi dải chữ để chạy liền mạch trên màn hình rộng
-  const tr = $("stripTrack"); [...tr.children].forEach(c => tr.appendChild(c.cloneNode(true)));
+  // Nhân bản dải chữ theo cặp tới khi nửa dải dài hơn màn hình, để chạy liền mạch kể cả trên màn 1920px trở lên
+  const tr = $("stripTrack"), base = [...tr.children];
+  let guard = 0;
+  while(tr.scrollWidth / 2 < screen.width + 200 && guard++ < 10) base.forEach(c => tr.appendChild(c.cloneNode(true)));
   if(tet - new Date() <= 0) return;
 
   let timer;
@@ -382,4 +387,23 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
   lb.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
     if(Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+
+// Tiêu đề mục: ưu tiên 1 dòng, thu nhỏ chữ vừa khung (tối thiểu 22px điện thoại, 28px máy tính)
+(function(){
+  const hs = [...document.querySelectorAll(".sec-head h2, .story-text h2, .video-text h2")];
+  // Thu nhỏ chữ nếu vẫn đủ lớn; nếu phải nhỏ hơn mức tối thiểu thì cho xuống 2 dòng cân đối
+  const fit = () => hs.forEach(h => {
+    h.style.fontSize = ""; h.classList.remove("h-wrap");
+    const room = h.parentElement.clientWidth, need = h.scrollWidth;
+    if(need > room){
+      const size = parseFloat(getComputedStyle(h).fontSize) * room / need;
+      const min = innerWidth < 641 ? 22 : 28;
+      if(size >= min) h.style.fontSize = Math.floor(size * 10) / 10 + "px";
+      else h.classList.add("h-wrap");
+    }
+  });
+  fit();
+  if(document.fonts) document.fonts.ready.then(fit);
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fit, 120); });
 })();
