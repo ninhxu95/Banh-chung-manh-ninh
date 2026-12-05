@@ -28,12 +28,12 @@ images/         Ảnh bánh, ảnh chủ cơ sở, video gói bánh
 | `IMG_8676.JPG` | Miếng bánh thấy nhân (ảnh chính đầu trang, ảnh chia sẻ mạng xã hội) |
 | `IMG_8679.JPG` | Mẹt bánh nóng hổi |
 | `IMG_8680.JPG` | Bánh vừa vớt còn khói |
-| `banh-nho-cat.png` | Bánh cỡ nhỏ cắt miếng (thẻ sản phẩm) |
-| `banh-vua-cat.png` | Bánh cỡ vừa cắt miếng (thẻ sản phẩm) |
-| `combo-5-banh.png` | Combo biếu 5 bánh |
-| `combo-10-banh.png` | Combo biếu 10 bánh |
-| `banh-cat-mam-tet.png` | Bánh cắt bày mâm Tết bên cành đào |
-| `nguyen-lieu.png` | Nguyên liệu gói bánh |
+| `banh-nho-cat.jpg` | Bánh cỡ nhỏ cắt miếng (thẻ sản phẩm) |
+| `banh-vua-cat.jpg` | Bánh cỡ vừa cắt miếng (thẻ sản phẩm) |
+| `combo-5-banh.jpg` | Combo biếu 5 bánh |
+| `combo-10-banh.jpg` | Combo biếu 10 bánh |
+| `banh-cat-mam-tet.jpg` | Bánh cắt bày mâm Tết bên cành đào |
+| `nguyen-lieu.jpg` | Nguyên liệu gói bánh |
 | `goi-banh.mp4` | Video gói bánh |
 | `chu-co-so.jpeg` | Ảnh chủ cơ sở |
 
@@ -43,14 +43,17 @@ Tên file phân biệt chữ hoa, chữ thường khi xuất bản.
 
 Mở `app.js`, sửa khối `const SHOP = {` ở đầu file:
 
+- `tetDate`: ngày mùng 1 Tết (dạng `yyyy-mm-dd`), dùng cho đếm ngược và lời nhắc ngày nhận
 - `deadline` (và `en.deadline` cho trang tiếng Anh): ngày chốt đơn Tết, hiện trên dải chữ chạy đầu trang và trong mục Hỏi đáp
+
+Mỗi năm chỉ cần sửa `tetDate` và `deadline` (cả vi và en). Khoảng ngày nhận cần gọi xác nhận trước (sau 28 Tết đến hết mùng 7, tức `tetDate` − 2 ngày đến `tetDate` + 6 ngày) được tính tự động từ `tetDate`.
 - `products`: giá, trọng lượng, kích thước, số người ăn; `priceText` của hai combo
 - `reviews`: dán phản hồi thật của khách theo mẫu có sẵn trong file
 
 **Lưu ý khi đổi giá:** hai chỗ sau không lấy từ `app.js`, phải sửa tay:
 
 - Thẻ `<meta property="og:description">` trong `index.html` và `en.html` (đang ghi "từ 50.000đ" / "from just 50,000 VND")
-- `"priceRange"` trong khối `<script type="application/ld+json">` của `index.html` (đang ghi "50.000đ – 70.000đ")
+- `"priceRange"` trong khối `<script type="application/ld+json">` của `index.html` (đang ghi "50.000đ – 70.000đ") và `en.html` (đang ghi "50,000 – 70,000 VND")
 
 ## Xuất bản
 

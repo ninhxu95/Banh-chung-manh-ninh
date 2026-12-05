@@ -404,6 +404,8 @@ footer p{margin-bottom:6px}
 .cart-pill i{font-style:normal;font-weight:700;color:var(--gold);margin-left:6px}
 .cart-pill.hide{opacity:0;transform:translate(-50%,20px);pointer-events:none}
 .cart-pill[hidden]{display:none}
+.cart-pill .cp-short{display:none}
+@media (max-width:440px){.cart-pill .cp-full{display:none}.cart-pill .cp-short{display:inline}}
 
 /* Xem ảnh lớn */
 .lightbox{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;display:none;align-items:center;justify-content:center}

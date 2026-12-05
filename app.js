@@ -15,12 +15,12 @@ const SHOP = {
   products: [
     { id:"nho", name:"Bánh chưng cỡ nhỏ", price:50000, tag:"Bán chạy",
       weight:"~0,6 kg", size:"12 × 12 cm", serves:"2–3 người",
-      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.png", tone:true,
+      desc:"Vừa cho bữa sáng, bữa cơm gia đình hay mang đi đường.", img:"images/banh-nho-cat.jpg", tone:true,
       en:{ name:"Small bánh chưng", tag:"Best seller", weight:"~0.6 kg", serves:"Serves 2–3",
            desc:"Just right for breakfast, a family meal or to take on the road." } },
     { id:"vua", name:"Bánh chưng cỡ vừa", price:60000, tag:"",
       weight:"~0,9 kg", size:"15 × 15 cm", serves:"4–5 người",
-      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.png", tone:true,
+      desc:"Chiếc bánh quen thuộc cho mâm cỗ, ngày giỗ và ngày Tết.", img:"images/banh-vua-cat.jpg", tone:true,
       en:{ name:"Medium bánh chưng", weight:"~0.9 kg", serves:"Serves 4–5",
            desc:"The classic size for family feasts, memorial days and Tết." } },
     { id:"to", name:"Bánh chưng cỡ lớn (đặc biệt)", price:70000, tag:"Ngày Tết",
@@ -31,14 +31,14 @@ const SHOP = {
     { id:"combo5", name:"Combo biếu Tết 5 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"5 bánh", size:"Kèm hộp quà", serves:"Biếu 1 gia đình",
       desc:"Bánh đóng hộp chỉn chu, sẵn sàng mang đi biếu Tết.",
-      img:"images/combo-5-banh.png",
+      img:"images/combo-5-banh.jpg",
       en:{ name:"Tết gift set · 5 cakes", priceText:"Contact for a quote", tag:"Gift", weight:"5 cakes",
            size:"Gift box included", serves:"A gift for one family",
            desc:"Neatly boxed and ready to give as a Tết present." } },
     { id:"combo10", name:"Combo biếu Tết 10 bánh", price:0, priceText:"Liên hệ báo giá", tag:"Quà biếu", combo:true,
       weight:"10 bánh", size:"Kèm hộp quà", serves:"Biếu đối tác, cơ quan",
       desc:"Dành cho đơn biếu số lượng, đóng hộp đồng bộ.",
-      img:"images/combo-10-banh.png",
+      img:"images/combo-10-banh.jpg",
       en:{ name:"Tết gift set · 10 cakes", priceText:"Contact for a quote", tag:"Gift", weight:"10 cakes",
            size:"Gift box included", serves:"For partners and offices",
            desc:"For larger gift orders, packed in matching boxes." } }
@@ -47,6 +47,7 @@ const SHOP = {
   reviews: [],
 
   // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy đầu trang và mục Hỏi đáp)
+  // Mỗi năm chỉ cần sửa tetDate và deadline (cả vi và en)
   tetDate:  "2027-02-06",   // mùng 1 Tết Đinh Mùi
   deadline: "Đặt trước 15 tháng Chạp (22/1/2027) để chắc chắn nhận trước 28 Tết",
   en:{ phone:"+84362245708", phoneText:"+84 362 245 708", address:"JQV5+PPH, Quốc lộ 3, Vô Tranh, Thái Nguyên, Vietnam",
@@ -54,6 +55,12 @@ const SHOP = {
        deadline:"Order by 22 January 2027 (15th of the last lunar month) to receive your cakes before 4 February" }
 };
 /* ========================================================= */
+
+// Mốc ngày nhận tính tự động từ tetDate (dạng yyyy-mm-dd):
+// khách chọn ngày sau 28 Tết (tetDate − 2) đến hết mùng 7 (tetDate + 6) thì nhắc gọi xác nhận trước, vẫn cho gửi đơn
+const addDays = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+SHOP.lastDelivery = addDays(SHOP.tetDate, -2); // 28 Tết
+SHOP.tetBreakEnd  = addDays(SHOP.tetDate, 6);  // mùng 7 Tết
 
 // Trang tiếng Anh dùng chung file này: lấy chữ trong "en" đè lên chữ tiếng Việt
 const EN = document.documentElement.lang === "en";
@@ -66,6 +73,8 @@ const T = EN ? {
   add:"Add", less:"Remove one", more:"Add one", qty:"Quantity", askZalo:"Ask for a price on Zalo", askCall:"Call for a price",
   added:n => "Added 1 × " + n + " to your order", needName:"Please enter your name and phone number",
   badPhone:"That phone number doesn't look right, please check it", needQty:"Please choose how many cakes you'd like",
+  pastDate:"That delivery date has already passed, please choose another day",
+  lateDate:"Your date is after " + new Date(SHOP.lastDelivery + "T00:00:00Z").toLocaleDateString("en-GB", {day:"numeric", month:"long", timeZone:"UTC"}) + " (28 Tết), when we may be closed for the holiday. Please call +84 362 245 708 to confirm first.",
   copied:"Order copied", copyFail:"Couldn't copy, please send it via Zalo",
   zaloOk:"Order copied. Zalo is opening, paste it into the chat", zaloFail:"Zalo is opening, please type your order there",
   stars:n => n + " stars", soundOn:"Turn sound on", soundOff:"Turn sound off",
@@ -78,6 +87,8 @@ const T = EN ? {
   add:"Thêm", less:"Bớt", more:"Thêm", qty:"Số lượng", askZalo:"Hỏi giá qua Zalo", askCall:"Gọi hỏi giá",
   added:n => "Đã thêm 1 " + n + " vào phiếu đặt", needName:"Vui lòng nhập họ tên và số điện thoại",
   badPhone:"Số điện thoại chưa đúng, vui lòng kiểm tra lại", needQty:"Vui lòng chọn số lượng bánh",
+  pastDate:"Ngày nhận đã qua, vui lòng chọn ngày khác",
+  lateDate:"Ngày nhận sau 28 Tết, cơ sở có thể nghỉ Tết. Vui lòng gọi 0362.245.708 để xác nhận trước.",
   copied:"Đã sao chép đơn hàng", copyFail:"Không sao chép được, hãy gửi qua Zalo",
   zaloOk:"Đã sao chép đơn, mở Zalo rồi dán vào ô chat", zaloFail:"Mở Zalo, bạn gõ lại đơn giúp nhé",
   stars:n => n + " sao", soundOn:"Bật tiếng", soundOff:"Tắt tiếng",
@@ -158,7 +169,10 @@ function calc(){
   // Nút "Phiếu đặt" nổi: hiện khi khách đã chọn bánh
   pill.hidden = !count;
   $("cartCount").textContent = count;
-  $("cartTotal").textContent = total ? " · " + fmt(total) : "";
+  // Trang tiếng Anh: kèm giá USD; màn hẹp dùng dạng rút gọn "600,000₫ · ≈$23" để nút không tràn chữ
+  $("cartTotal").innerHTML = !total ? ""
+    : usdRate ? `<span class="cp-full"> · ${fmt(total)} (${usd(total)})</span><span class="cp-short"> · ${total.toLocaleString("en-US")}₫ · ≈$${Math.round(total / usdRate)}</span>`
+    : " · " + fmt(total);
   syncFloat();
 }
 qtyRows.addEventListener("click", e => {
@@ -209,6 +223,8 @@ syncAddr(); // trình duyệt có thể nhớ lựa chọn cũ khi tải lại t
 // Không cho chọn ngày nhận đã qua
 $("fDate").min = new Date().toLocaleDateString("sv-SE");
 
+let orderWarn = ""; // lời nhắc buildOrder() để lại, ghép vào thông báo sau khi gửi
+const withWarn = msg => orderWarn ? orderWarn + " " + msg : msg;
 function buildOrder(){
   const name = $("fName").value.trim(), phone = $("fPhone").value.trim();
   if(!name || !phone){ toast(T.needName); (name ? $("fPhone") : $("fName")).focus(); return null; }
@@ -218,6 +234,10 @@ function buildOrder(){
   const items = [...document.querySelectorAll("[data-q]")].filter(i => getQty(i) > 0)
     .map(i => { const p = SHOP.products.find(x => x.id === i.dataset.q); return "- " + (p.vi || p.name) + ": " + getQty(i); });
   if(!items.length){ toast(T.needQty); return null; }
+  // Ngày nhận: không nhận ngày đã qua; sau 28 Tết thì nhắc gọi xác nhận (vẫn cho gửi)
+  const date = $("fDate").value; // dạng yyyy-mm-dd, so sánh chuỗi được
+  if(date && date < new Date().toLocaleDateString("sv-SE")){ toast(T.pastDate); $("fDate").focus(); return null; }
+  orderWarn = date > SHOP.lastDelivery && date <= SHOP.tetBreakEnd ? T.lateDate : "";
   return [
     "ĐẶT BÁNH CHƯNG MẠNH NINH" + (EN ? " (khách đặt từ trang tiếng Anh / English order)" : ""),
     L("Họ tên", "Name") + name, L("SĐT", "Phone") + phone, ...items,
@@ -236,21 +256,26 @@ async function copyText(t){
     ta.remove(); return ok;
   }
 }
-$("btnCopy").onclick = async () => { const t = buildOrder(); if(t) toast(await copyText(t) ? T.copied : T.copyFail); };
+$("btnCopy").onclick = async () => { const t = buildOrder(); if(t) toast(withWarn(await copyText(t) ? T.copied : T.copyFail)); };
 $("btnZalo").onclick = async () => {
   const t = buildOrder(); if(!t) return;
-  const ok = await copyText(t);
-  toast(ok ? T.zaloOk : T.zaloFail);
-  // Mở Zalo ở tab mới để khách không mất phiếu đặt; trình duyệt chặn popup (Safari) thì chuyển trang
-  setTimeout(() => { const w = window.open(zaloHref, "_blank"); if(w) w.opener = null; else location.href = zaloHref; }, 900);
+  // Gọi sao chép trước (chưa chờ) khi trang còn được focus, rồi mở Zalo ở tab mới ngay trong lúc bấm
+  // để trình duyệt không chặn popup; khách không mất phiếu đặt
+  const copying = copyText(t);
+  const w = window.open(zaloHref, "_blank"); if(w) w.opener = null;
+  const ok = await copying;
+  toast(withWarn(ok ? T.zaloOk : T.zaloFail));
+  // Trình duyệt chặn popup thì giữ cách cũ: chuyển trang sang Zalo sau khi khách kịp đọc thông báo
+  if(!w) setTimeout(() => { location.href = zaloHref; }, orderWarn ? 3000 : 900);
 };
 $("btnSms").onclick = () => {
   const t = buildOrder(); if(!t) return;
+  if(orderWarn) toast(orderWarn);
   const sep = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) ? "&" : "?";
   location.href = "sms:" + SHOP.phone + sep + "body=" + encodeURIComponent(t);
 };
 
-function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2600); }
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), msg.length > 80 ? 6000 : 2600); }
 
 // Phản hồi khách hàng
 const rv = $("reviewList");
