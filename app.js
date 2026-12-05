@@ -46,7 +46,7 @@ const SHOP = {
   // Mẫu: { name:"Chị Lan", place:"TP Thái Nguyên", stars:5, text:"Bánh dẻo, thơm, nhân nhiều." },
   reviews: [],
 
-  // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy đầu trang)
+  // Tết và hạn chót đặt bánh (hiện ở dải chữ chạy đầu trang và mục Hỏi đáp)
   tetDate:  "2027-02-06",   // mùng 1 Tết Đinh Mùi
   deadline: "Đặt trước 15 tháng Chạp (22/1/2027) để chắc chắn nhận trước 28 Tết",
   en:{ phone:"+84362245708", phoneText:"+84 362 245 708", address:"JQV5+PPH, Quốc lộ 3, Vô Tranh, Thái Nguyên, Vietnam",
@@ -88,6 +88,7 @@ const T = EN ? {
 };
 
 document.documentElement.classList.add("js");
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = id => document.getElementById(id);
 const fmt = n => EN ? n.toLocaleString("en-US") + " VND" : n.toLocaleString("vi-VN") + "đ";
 // Bản tiếng Anh: kèm giá USD gần đúng theo tỷ giá trong ngày (khách vẫn trả bằng VND)
@@ -117,10 +118,10 @@ const grid = $("productGrid"), qtyRows = $("qtyRows");
 SHOP.products.forEach(p => {
   grid.insertAdjacentHTML("beforeend", `
     <article class="prod">
-      <div class="pic"><img${p.tone ? ` class="tone"` : ""} src="${p.img}" alt="${esc(p.name)}" loading="lazy">${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${p.tag}</span>` : ""}</div>
+      <div class="pic"><img${p.tone ? ` class="tone"` : ""} src="${p.img}" alt="${esc(p.name)}" loading="lazy">${p.tag ? `<span class="tag${p.combo ? " green" : ""}">${esc(p.tag)}</span>` : ""}</div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
-        <div class="specs"><span>${p.weight}</span><span>${p.size}</span><span>${p.serves}</span></div>
+        <div class="specs"><span>${esc(p.weight)}</span><span>${esc(p.size)}</span><span>${esc(p.serves)}</span></div>
         <p>${esc(p.desc)}</p>
         <div class="price"><b${p.price ? ` data-vnd="${p.price}"` : ` class="ph"`}>${priceLabel(p)}</b>${p.price ? "" : `<span class="ask"><a class="ask-zalo" href="${zaloHref}" target="_blank" rel="noopener" aria-label="${T.askZalo}">Zalo</a><a class="ask-call" href="${telHref}" aria-label="${T.askCall} ${SHOP.phoneText}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a></span>`}<button class="btn btn-red" type="button" data-add="${p.id}">${T.add}</button></div>
       </div>
@@ -261,13 +262,13 @@ if(SHOP.reviews.length){
   rv.innerHTML = `<div class="review-empty">${T.reviewsEmpty.replace("ZALO", zaloHref).replace("MAP", SHOP.mapLink)}</div>`;
 }
 
+let closeLang = () => {};
 // Chọn ngôn ngữ: mở/đóng bảng chọn, giữ nguyên mục đang xem khi chuyển trang
 (function(){
   const btn = $("langBtn"), list = $("langMenu"); if(!btn) return;
   const set = open => { list.hidden = !open; btn.setAttribute("aria-expanded", open); };
   btn.addEventListener("click", e => { e.stopPropagation(); set(list.hidden); });
-  document.addEventListener("click", e => { if(!list.hidden && !list.contains(e.target)) set(false); });
-  document.addEventListener("keydown", e => { if(e.key === "Escape") set(false); });
+  closeLang = t => { if(!list.hidden && !(t && list.contains(t))) set(false); };
   document.querySelectorAll("a[hreflang]").forEach(a => a.addEventListener("click", () => {
     if(location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash;
   }));
@@ -278,8 +279,12 @@ const menuBtn = $("menuToggle"), menu = $("menu");
 menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", menu.classList.toggle("open")));
 const closeMenu = () => { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); };
 menu.addEventListener("click", e => { if(e.target.tagName === "A") closeMenu(); });
-document.addEventListener("click", e => { if(menu.classList.contains("open") && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeMenu(); });
+// Một trình nghe chung: bấm ra ngoài hoặc nhấn Escape thì đóng menu và bảng chọn ngôn ngữ
+document.addEventListener("click", e => {
+  closeLang(e.target);
+  if(menu.classList.contains("open") && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeLang(); closeMenu(); } });
 
 // Hiệu ứng cuộn: chỉ dịch nhẹ, không làm ẩn nội dung
 const reveals = document.querySelectorAll(".reveal");
@@ -332,8 +337,7 @@ addEventListener("scroll", () => {
     if(failed || !v.duration) return;
     v.currentTime = parseFloat(li.dataset.t) * v.duration; v.play().catch(()=>{});
   }));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if("IntersectionObserver" in window && !reduce){
+  if("IntersectionObserver" in window && !REDUCE){
     new IntersectionObserver(es => es.forEach(e => {
       if(failed) return;
       if(e.isIntersecting) v.play().catch(()=>{}); else v.pause();
@@ -342,7 +346,7 @@ addEventListener("scroll", () => {
 })();
 
 // Hoa đào rơi: rất ít, nằm phía sau nội dung
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+if(!REDUCE){
   const layer = document.createElement("div"); layer.className = "petals"; document.body.prepend(layer);
   const PET = "M0 0 C -9 -5 -10 -17 -4 -21 L 0 -17.5 L 4 -21 C 10 -17 9 -5 0 0 Z";
   const flower = () => { let s = ""; for(let k=0;k<5;k++) s += `<path d="${PET}" transform="rotate(${k*72})" fill="#F7B9CB" stroke="#E48AA5" stroke-width=".6"/>`;
@@ -369,7 +373,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
 // Đếm ngược Tết Đinh Mùi và hạn chót đặt bánh trên dải chữ chạy đầu trang
 (function(){
   const tet = new Date(SHOP.tetDate + "T00:00:00+07:00");
-  document.querySelectorAll("#stripTrack .dl").forEach(s => s.textContent = SHOP.deadline);
+  document.querySelectorAll(".dl").forEach(s => s.textContent = SHOP.deadline); // dải chữ chạy + câu hỏi đáp
   if(tet - new Date() <= 0){
     // Sau Tết: dải chữ quay về lời mời chung
     document.querySelectorAll("#stripTrack > span").forEach(s => s.innerHTML = T.afterTet);

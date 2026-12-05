@@ -10,12 +10,12 @@ Trang giới thiệu và nhận đặt bánh chưng Mạnh Ninh, làng nghề b�
 ## Cấu trúc
 
 ```
-index.html      Nội dung trang
+index.html      Nội dung trang (tiếng Việt)
+en.html         Nội dung trang (tiếng Anh)
 style.css       Giao diện
-app.js          Thông tin cơ sở, sản phẩm, đặt hàng, hiệu ứng
+app.js          Thông tin cơ sở, sản phẩm, đặt hàng, hiệu ứng (dùng chung cho cả hai trang)
 logo.svg        Logo thương hiệu
-.nojekyll       Để GitHub Pages phục vụ file nguyên trạng
-images/         Ảnh bánh và ảnh chủ cơ sở
+images/         Ảnh bánh, ảnh chủ cơ sở, video gói bánh
 ```
 
 ## Ảnh cần có trong thư mục `images/`
@@ -25,23 +25,33 @@ images/         Ảnh bánh và ảnh chủ cơ sở
 | `IMG_8673.JPG` | Nồi bánh xếp kín |
 | `IMG_8674.JPG` | Mâm bánh bên cành đào |
 | `IMG_8675.JPG` | Bánh cắt 8 miếng, củ kiệu |
-| `IMG_8676.JPG` | Miếng bánh thấy nhân |
-| `IMG_8677.JPG` | Mẹt bánh (ảnh chính đầu trang) |
-| `IMG_8678.JPG` | Bánh vuông xanh tươi |
+| `IMG_8676.JPG` | Miếng bánh thấy nhân (ảnh chính đầu trang, ảnh chia sẻ mạng xã hội) |
 | `IMG_8679.JPG` | Mẹt bánh nóng hổi |
 | `IMG_8680.JPG` | Bánh vừa vớt còn khói |
+| `banh-nho-cat.png` | Bánh cỡ nhỏ cắt miếng (thẻ sản phẩm) |
+| `banh-vua-cat.png` | Bánh cỡ vừa cắt miếng (thẻ sản phẩm) |
+| `combo-5-banh.png` | Combo biếu 5 bánh |
+| `combo-10-banh.png` | Combo biếu 10 bánh |
+| `banh-cat-mam-tet.png` | Bánh cắt bày mâm Tết bên cành đào |
+| `nguyen-lieu.png` | Nguyên liệu gói bánh |
+| `goi-banh.mp4` | Video gói bánh |
 | `chu-co-so.jpeg` | Ảnh chủ cơ sở |
 
-Tên file phân biệt chữ hoa, chữ thường trên GitHub Pages.
+Tên file phân biệt chữ hoa, chữ thường khi xuất bản.
 
 ## Sửa thông tin
 
 Mở `app.js`, sửa khối `const SHOP = {` ở đầu file:
 
-- `deadline`: ngày chốt đơn Tết (hiện trên dải đầu trang)
+- `deadline` (và `en.deadline` cho trang tiếng Anh): ngày chốt đơn Tết, hiện trên dải chữ chạy đầu trang và trong mục Hỏi đáp
 - `products`: giá, trọng lượng, kích thước, số người ăn; `priceText` của hai combo
 - `reviews`: dán phản hồi thật của khách theo mẫu có sẵn trong file
 
-## Xuất bản bằng GitHub Pages
+**Lưu ý khi đổi giá:** hai chỗ sau không lấy từ `app.js`, phải sửa tay:
 
-Vào **Settings → Pages**, chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, rồi bấm **Save**.
+- Thẻ `<meta property="og:description">` trong `index.html` và `en.html` (đang ghi "từ 50.000đ" / "from just 50,000 VND")
+- `"priceRange"` trong khối `<script type="application/ld+json">` của `index.html` (đang ghi "50.000đ – 70.000đ")
+
+## Xuất bản
+
+Trang được xuất bản bằng **Cloudflare Pages** tại https://banh-chung-manh-ninh.pages.dev, lấy từ nhánh `main` của kho GitHub này. Không cần bước build (thư mục xuất bản là thư mục gốc); mỗi lần đẩy lên `main` Cloudflare tự cập nhật trang.
